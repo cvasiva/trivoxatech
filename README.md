@@ -169,6 +169,14 @@ npm run build
 
 This creates an optimized production build in the `build/` folder.
 
+### Google Forms Contact Integration
+
+The supplied public Trivoxa inquiry form is available as a separate **Open Google Form** option below the website inquiry form. It opens in a new tab; it is not embedded. To replace it, set `REACT_APP_GOOGLE_FORM_URL` or `REACT_APP_GOOGLE_FORM_GENERAL_URL` using the variables in `.env.example` or your frontend deployment settings. Optional course, demo, placement, work-support, and career URLs can be configured separately; unset services use the general form. The full website inquiry form remains visible and submits to the existing backend.
+
+Contact links can select a service-specific Google Form with a `form` query parameter (for example, `/contact?form=placement`). These are public form URLs, not credentials. Frontend environment changes require a rebuild and redeployment.
+
+In Google Forms, link responses to the admissions team's private Google Sheet and enable the required response notifications. Add internal tracking columns such as `Assigned Counselor`, `Inquiry Status`, `Follow-up Date`, and `Internal Remarks` to the Sheet. The website form submits to the existing backend; the Google Forms option submits separately to Google Forms and its response Sheet. This website does not synchronize submissions between them.
+
 ## 📝 Customization
 
 ### Update Company Information

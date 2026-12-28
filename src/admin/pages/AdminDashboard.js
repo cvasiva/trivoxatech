@@ -9,7 +9,7 @@ import { api } from "../../utils/api";
 
 const pages = [
   { to: "/admin/home", label: "Home", icon: <FaHome />, desc: "Hero, courses, stats, testimonials, blog section", color: "bg-indigo-50 text-indigo-600 border-indigo-100" },
-  { to: "/admin/about", label: "About", icon: <FaInfoCircle />, desc: "Mission, team, journey, recognized brands", color: "bg-purple-50 text-purple-600 border-purple-100" },
+  { to: "/admin/about", label: "About", icon: <FaInfoCircle />, desc: "Mission, team, journey, recognized brands", color: "bg-indigo-50 text-indigo-600 border-indigo-100" },
   { to: "/admin/courses", label: "Courses Page", icon: <FaBook />, desc: "Hero, filters, CTA section", color: "bg-blue-50 text-blue-600 border-blue-100" },
   { to: "/admin/coursedetails", label: "Course Details", icon: <FaFileAlt />, desc: "Enrollment, syllabus, tools, certificate, FAQ", color: "bg-cyan-50 text-cyan-600 border-cyan-100" },
   { to: "/admin/blogs", label: "Blogs Page", icon: <FaNewspaper />, desc: "Hero, categories, tags, sidebar, CTA", color: "bg-teal-50 text-teal-600 border-teal-100" },

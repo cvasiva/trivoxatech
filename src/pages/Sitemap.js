@@ -25,6 +25,14 @@ const sections = [
     ],
   },
   {
+    heading: "Placements",
+    links: [
+      { label: "Placed Students", to: "/placements/placed-students" },
+      { label: "Placement Assistance", to: "/placements/assistance" },
+      { label: "Student Reviews", to: "/student-reviews" },
+    ],
+  },
+  {
     heading: "Resources",
     links: [
       { label: "Blog", to: "/blogs" },

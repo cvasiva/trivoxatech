@@ -23,7 +23,7 @@ function CareersHero({ d }) {
               </span>
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mt-6 sm:mt-8 md:mt-10 leading-tight text-gray-900">
                 {d.hero.title}
-                <span className="block text-indigo-600">{d.hero.highlight}</span>
+                <span className="block text-orange-600">{d.hero.highlight}</span>
               </h1>
               <p className="text-gray-600 mt-5 sm:mt-6 md:mt-8 max-w-lg text-sm sm:text-base md:text-lg leading-relaxed">
                 {d.hero.paragraph}
@@ -31,7 +31,7 @@ function CareersHero({ d }) {
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-8 sm:mt-10 md:mt-12">
                 <button
                   onClick={() => document.getElementById("jobs-section").scrollIntoView({ behavior: "smooth" })}
-                  className="bg-indigo-600 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-lg text-sm sm:text-base font-medium flex items-center justify-center gap-2 hover:bg-indigo-700 transition duration-300 w-full sm:w-auto"
+                  className="bg-orange-700 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-lg text-sm sm:text-base font-medium flex items-center justify-center gap-2 hover:bg-orange-800 transition duration-300 w-full sm:w-auto"
                 >
                   {d.hero.primaryBtn} <FaArrowRight size={16} />
                 </button>
@@ -143,7 +143,7 @@ function Jobs({ d }) {
                         <button className="flex-1 sm:flex-none border border-gray-300 text-gray-700 px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-medium rounded-lg hover:bg-gray-50 transition duration-300 whitespace-nowrap">
                           {d.jobs.viewDetailsBtn}
                         </button>
-                        <button className="flex-1 sm:flex-none bg-indigo-600 text-white px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-medium rounded-lg hover:bg-indigo-700 transition duration-300 whitespace-nowrap">
+                        <button className="flex-1 sm:flex-none bg-orange-700 text-white px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-medium rounded-lg hover:bg-orange-800 transition duration-300 whitespace-nowrap">
                           {d.jobs.applyBtn}
                         </button>
                       </div>
@@ -189,7 +189,7 @@ function Newsletter({ d }) {
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-8 sm:mt-10 md:mt-12 justify-center">
               <input type="email" placeholder={d.newsletter.placeholder}
                 className="px-4 sm:px-6 py-3 sm:py-4 rounded-lg border-2 border-gray-300 text-sm sm:text-base w-full sm:w-auto focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-200 transition" />
-              <button className="bg-indigo-600 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-lg text-sm sm:text-base font-semibold hover:bg-indigo-700 transition duration-300 w-full sm:w-auto whitespace-nowrap">
+              <button className="bg-orange-700 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-lg text-sm sm:text-base font-semibold hover:bg-orange-800 transition duration-300 w-full sm:w-auto whitespace-nowrap">
                 {d.newsletter.btn}
               </button>
             </div>

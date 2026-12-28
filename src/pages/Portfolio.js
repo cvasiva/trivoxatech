@@ -16,7 +16,7 @@ const fromSlug = (slug, services) => services.find((s) => toSlug(s) === slug) ||
 function HeroSection({ d }) {
   const navigate = useNavigate();
   return (
-    <section className="bg-[#f6f7fb] py-12 sm:py-16 lg:py-20">
+    <section className="bg-slate-50 py-12 sm:py-16 lg:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <div>
           <span className="text-xs bg-indigo-100 text-indigo-600 px-3 py-1 rounded-full font-medium">{d.hero.eyebrow}</span>
@@ -25,7 +25,7 @@ function HeroSection({ d }) {
           </h1>
           <p className="text-gray-500 mt-4 text-sm sm:text-base max-w-lg">{d.hero.paragraph}</p>
           <div className="flex flex-wrap gap-3 mt-6">
-            <button onClick={() => navigate("/servicesquote")} className="bg-indigo-600 text-white px-6 py-2.5 rounded-lg text-sm font-medium">
+            <button onClick={() => navigate("/servicesquote")} className="bg-indigo-700 text-white px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-indigo-800">
               {d.hero.primaryBtn}
             </button>
             <button onClick={() => navigate("/services")} className="border px-6 py-2.5 rounded-lg bg-white text-sm font-medium">
@@ -97,7 +97,7 @@ function SuccessGallery({ d }) {
         <div className="flex gap-2 sm:gap-3 mt-4 flex-wrap">
           {d.gallery.services.map((item) => (
             <button key={item} onClick={() => handleServiceClick(item)}
-              className={`px-3 sm:px-4 py-1 text-xs rounded-full transition ${activeService === item ? "bg-teal-500 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}>
+              className={`px-3 sm:px-4 py-1 text-xs rounded-full transition ${activeService === item ? "bg-indigo-600 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}>
               {item}
             </button>
           ))}
@@ -146,7 +146,7 @@ function Card({ data }) {
 /* ================= STATS ================= */
 function StatsSection({ d }) {
   return (
-    <section className="bg-[#f6f7fb] py-12 sm:py-16 lg:py-20 text-center">
+    <section className="bg-slate-50 py-12 sm:py-16 lg:py-20 text-center">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-xl sm:text-2xl font-semibold">{d.stats.heading}</h2>
         <p className="text-gray-500 text-sm sm:text-base mt-2">{d.stats.subheading}</p>
@@ -187,10 +187,10 @@ function CTASection({ d }) {
   return (
     <section className="bg-white py-12 sm:py-16 lg:py-20">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-r from-indigo-500 to-purple-500 rounded-2xl p-8 sm:p-10 lg:p-12 text-white">
+        <div className="bg-gradient-to-r from-indigo-900 to-indigo-950 rounded-2xl p-8 sm:p-10 lg:p-12 text-white">
           <div className="text-center mb-8">
             <h2 className="text-2xl sm:text-3xl font-semibold">
-              {d.cta.heading}{" "}<span className="text-cyan-200">{d.cta.highlight}</span>
+              {d.cta.heading}{" "}<span className="text-indigo-200">{d.cta.highlight}</span>
             </h2>
             <p className="text-sm sm:text-base mt-2 text-indigo-100">{d.cta.subheading}</p>
           </div>
@@ -232,7 +232,7 @@ function CTASection({ d }) {
 /* ================= BOTTOM FEATURES ================= */
 function BottomFeatures({ d }) {
   return (
-    <section className="bg-[#f6f7fb] py-12 sm:py-14 lg:py-16">
+    <section className="bg-slate-50 py-12 sm:py-14 lg:py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
         {d.features.map((f, i) => {
           const Icon = iconMap[f.icon] || FaCheckCircle;

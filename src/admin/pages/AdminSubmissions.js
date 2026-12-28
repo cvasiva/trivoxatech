@@ -40,13 +40,22 @@ function ExpiryBadge({ createdAt }) {
   );
 }
 
-const INIT_FILTERS = { search: "", expiry: "all", dateFrom: "", dateTo: "", sort: "newest" };
+const INIT_FILTERS = { search: "", status: "all", expiry: "all", dateFrom: "", dateTo: "", sort: "newest" };
+const INQUIRY_STATUSES = [
+  ["new", "New Inquiry"],
+  ["contacted", "Contacted"],
+  ["counseling-scheduled", "Counseling Scheduled"],
+  ["follow-up", "Follow-up"],
+  ["converted", "Converted"],
+  ["closed", "Closed"],
+];
 
 export default function AdminSubmissions() {
   const [submissions, setSubmissions] = useState([]);
   const [stats,       setStats]       = useState({});
   const [tab,         setTab]         = useState("");
   const [selected,    setSelected]    = useState(null);
+  const [page, setPage] = useState(1);
   const [loading,     setLoading]     = useState(true);
   const [view,        setView]        = useState("table");
   const [downloading, setDownloading] = useState(false);
@@ -55,6 +64,10 @@ export default function AdminSubmissions() {
   const [filters,     setFilters]     = useState(INIT_FILTERS);
   const [showFilters, setShowFilters] = useState(false);
   const [checkedIds,  setCheckedIds]  = useState(new Set());
+  const [management, setManagement] = useState(null);
+  const [savingManagement, setSavingManagement] = useState(false);
+  const [managementError, setManagementError] = useState("");
+  const [managementSaved, setManagementSaved] = useState(false);
 
   const load = (activeTab = tab) => {
     setLoading(true);
@@ -68,6 +81,23 @@ export default function AdminSubmissions() {
   };
 
   useEffect(() => { load(); }, []); // eslint-disable-line
+  useEffect(() => { setPage(1); }, [filters, tab]);
+  useEffect(() => {
+    if (!selected) {
+      setManagement(null);
+      return;
+    }
+    setManagement({
+      status: selected.status || "new",
+      assignedCounselor: selected.assignedCounselor || "",
+      followUpDate: selected.followUpDate ? new Date(selected.followUpDate).toISOString().slice(0, 10) : "",
+      internalNotes: selected.internalNotes || "",
+      followUpNote: "",
+    });
+    setManagementError("");
+    setManagementSaved(false);
+    // Reinitialize only when changing records so refreshes do not discard unsaved edits.
+  }, [selected?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const switchTab = (t) => { setTab(t); setSelected(null); setCheckedIds(new Set()); load(t); };
 
@@ -92,6 +122,27 @@ export default function AdminSubmissions() {
     if (checkedIds.has(selected?.id)) setSelected(null);
     setCheckedIds(new Set());
     load(tab);
+  };
+
+  const saveManagement = async (event) => {
+    event.preventDefault();
+    if (!selected || !management) return;
+    setSavingManagement(true);
+    setManagementError("");
+    setManagementSaved(false);
+    try {
+      const response = await api.updateSubmission(selected.id, management);
+      if (!response.success || !response.submission) throw new Error("The inquiry update was not confirmed.");
+      const updated = response.submission;
+      setSubmissions((previous) => previous.map((item) => item.id === updated.id ? updated : item));
+      setSelected(updated);
+      setManagement((previous) => ({ ...previous, followUpNote: "" }));
+      setManagementSaved(true);
+    } catch (error) {
+      setManagementError(error?.message || "Unable to update this inquiry.");
+    } finally {
+      setSavingManagement(false);
+    }
   };
 
   const downloadExcel = async () => { setDownloading(true); await api.downloadExcel().catch(() => {}); setDownloading(false); };
@@ -120,9 +171,14 @@ export default function AdminSubmissions() {
         s.phone?.toLowerCase().includes(q) ||
         s.message?.toLowerCase().includes(q) ||
         s.interest?.toLowerCase().includes(q) ||
-        s.service?.toLowerCase().includes(q)
+        s.service?.toLowerCase().includes(q) ||
+        s.status?.toLowerCase().includes(q) ||
+        s.assignedCounselor?.toLowerCase().includes(q) ||
+        s.details?.preferredTechnology?.toLowerCase().includes(q)
       );
     }
+
+    if (filters.status !== "all") list = list.filter((s) => (s.status || "new") === filters.status);
 
     // expiry filter
     if (filters.expiry === "expired")  list = list.filter((s) => expiryInfo(s.createdAt).isExpired);
@@ -142,6 +198,9 @@ export default function AdminSubmissions() {
     return list;
   }, [submissions, filters]);
 
+  const pageSize = 20;
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const pageItems = filtered.slice((page - 1) * pageSize, page * pageSize);
   const toggleCheck = (id) => setCheckedIds((p) => { const n = new Set(p); n.has(id) ? n.delete(id) : n.add(id); return n; });
   const allChecked = filtered.length > 0 && filtered.every((s) => checkedIds.has(s.id));
   const someChecked = !allChecked && filtered.some((s) => checkedIds.has(s.id));
@@ -249,6 +308,13 @@ export default function AdminSubmissions() {
               />
             </div>
 
+            <div>
+              <select value={filters.status} onChange={(e) => setFilter("status", e.target.value)} className={sel("status")}>
+                <option value="all">All Inquiry Statuses</option>
+                {INQUIRY_STATUSES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+            </div>
+
             {/* Expiry filter */}
             <div>
               <select value={filters.expiry} onChange={(e) => setFilter("expiry", e.target.value)} className={sel("expiry")}>
@@ -320,13 +386,13 @@ export default function AdminSubmissions() {
                   <input type="checkbox" checked={allChecked} ref={(el) => { if (el) el.indeterminate = someChecked; }}
                     onChange={toggleAll} className="w-4 h-4 rounded border-gray-300 text-indigo-600 cursor-pointer" />
                 </th>
-                {["Type","Name","Email","Phone","Interest / Service","Message","Read","Submitted","Expires On",""].map((h) => (
+                {["Type","Name","Email","Phone","Interest / Service","Status","Message","Read","Submitted","Expires On",""].map((h) => (
                   <th key={h} className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide whitespace-nowrap">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
-              {filtered.map((s) => {
+              {pageItems.map((s) => {
                 const exp = expiryInfo(s.createdAt);
                 return (
                   <tr key={s.id} className={`hover:bg-gray-50 transition
@@ -337,7 +403,7 @@ export default function AdminSubmissions() {
                     </td>
                     <td className="px-4 py-3">
                       <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium whitespace-nowrap
-                        ${s.type === "quote" ? "bg-purple-50 text-purple-600" : "bg-indigo-50 text-indigo-600"}`}>
+                        ${s.type === "quote" ? "bg-indigo-50 text-indigo-600" : "bg-indigo-50 text-indigo-600"}`}>
                         {s.type === "quote" ? "Quote" : "Contact"}
                       </span>
                     </td>
@@ -345,6 +411,7 @@ export default function AdminSubmissions() {
                     <td className="px-4 py-3 text-gray-600">{s.email}</td>
                     <td className="px-4 py-3 text-gray-500 whitespace-nowrap">{s.phone || "—"}</td>
                     <td className="px-4 py-3 text-gray-500 whitespace-nowrap">{s.interest || s.service || "—"}</td>
+                    <td className="px-4 py-3 text-gray-500 whitespace-nowrap">{s.type === "contact" ? (INQUIRY_STATUSES.find(([value]) => value === s.status)?.[1] || "New Inquiry") : "—"}</td>
                     <td className="px-4 py-3 text-gray-500 max-w-[180px] truncate">{s.message || "—"}</td>
                     <td className="px-4 py-3">
                       {s.read ? <FaEnvelopeOpen className="text-gray-400" /> : <FaEnvelope className="text-indigo-500" />}
@@ -367,7 +434,7 @@ export default function AdminSubmissions() {
               <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-orange-100 inline-block" /> Expiring soon</span>
               <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-indigo-100 inline-block" /> Unread</span>
             </div>
-            <p className="text-xs text-gray-400">Showing {filtered.length} of {submissions.length}</p>
+            <p className="text-xs text-gray-400">Page {page} of {pageCount} · {filtered.length} matching submissions</p>
           </div>
         </div>
 
@@ -376,7 +443,7 @@ export default function AdminSubmissions() {
         /* ── CARD VIEW ── */
         <div className="grid lg:grid-cols-2 gap-4">
           <div className="space-y-2">
-            {filtered.map((s) => (
+            {pageItems.map((s) => (
               <button key={s.id}
                 onClick={() => { setSelected(s); if (!s.read) markRead(s.id); }}
                 className={`w-full text-left bg-white border rounded-xl p-4 hover:shadow-sm transition-all
@@ -398,13 +465,14 @@ export default function AdminSubmissions() {
                 <div className="flex gap-2 mt-2 flex-wrap">
                   {s.type && (
                     <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium
-                      ${s.type === "quote" ? "bg-purple-50 text-purple-600" : "bg-indigo-50 text-indigo-600"}`}>
+                      ${s.type === "quote" ? "bg-indigo-50 text-indigo-600" : "bg-indigo-50 text-indigo-600"}`}>
                       {s.type === "quote" ? "Quote" : "Contact"}
                     </span>
                   )}
                   {(s.interest || s.service) && (
                     <span className="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">{s.interest || s.service}</span>
                   )}
+                  {s.type === "contact" && <span className="text-[10px] bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full">{INQUIRY_STATUSES.find(([value]) => value === s.status)?.[1] || "New Inquiry"}</span>}
                   <ExpiryBadge createdAt={s.createdAt} />
                 </div>
               </button>
@@ -428,7 +496,7 @@ export default function AdminSubmissions() {
                 <div className="flex flex-wrap gap-2">
                   {selected.type && (
                     <span className={`text-xs px-3 py-1 rounded-full font-medium
-                      ${selected.type === "quote" ? "bg-purple-50 text-purple-600" : "bg-indigo-50 text-indigo-600"}`}>
+                      ${selected.type === "quote" ? "bg-indigo-50 text-indigo-600" : "bg-indigo-50 text-indigo-600"}`}>
                       {selected.type === "quote" ? "Quote Request" : "Contact Form"}
                     </span>
                   )}
@@ -439,6 +507,63 @@ export default function AdminSubmissions() {
                 </div>
                 {selected.message && (
                   <div className="bg-gray-50 rounded-lg p-4 text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">{selected.message}</div>
+                )}
+                <p className="text-xs text-gray-500">Inquiry reference: <span className="font-mono">{selected.id}</span></p>
+                {selected.consent && <p className="text-xs text-green-700">Contact consent recorded</p>}
+                {selected.details && Object.entries(selected.details).some(([, value]) => value) && (
+                  <div className="rounded-lg border border-gray-100 p-4">
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">Inquiry details</p>
+                    <dl className="space-y-2">
+                      {Object.entries(selected.details).filter(([, value]) => value).map(([key, value]) => (
+                        <div key={key} className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-3 text-xs">
+                          <dt className="text-gray-500">{key.replace(/([A-Z])/g, " $1").replace(/^./, (letter) => letter.toUpperCase())}</dt>
+                          <dd className="break-words text-gray-800">{value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                )}
+                {selected.type === "contact" && management && (
+                  <form onSubmit={saveManagement} className="space-y-3 rounded-lg border border-indigo-100 bg-indigo-50/40 p-4">
+                    <h3 className="text-sm font-semibold text-gray-900">Inquiry follow-up</h3>
+                    <label className="block text-xs font-medium text-gray-600">
+                      Status
+                      <select value={management.status} onChange={(event) => setManagement((previous) => ({ ...previous, status: event.target.value }))} className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm">
+                        {INQUIRY_STATUSES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                      </select>
+                    </label>
+                    <label className="block text-xs font-medium text-gray-600">
+                      Assigned Counselor
+                      <input value={management.assignedCounselor} maxLength={120} onChange={(event) => setManagement((previous) => ({ ...previous, assignedCounselor: event.target.value }))} className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm" />
+                    </label>
+                    <label className="block text-xs font-medium text-gray-600">
+                      Follow-up Date
+                      <input type="date" value={management.followUpDate} onChange={(event) => setManagement((previous) => ({ ...previous, followUpDate: event.target.value }))} className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm" />
+                    </label>
+                    <label className="block text-xs font-medium text-gray-600">
+                      Internal Notes
+                      <textarea value={management.internalNotes} maxLength={4000} rows={3} onChange={(event) => setManagement((previous) => ({ ...previous, internalNotes: event.target.value }))} className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm" />
+                    </label>
+                    <label className="block text-xs font-medium text-gray-600">
+                      Log Follow-up Note
+                      <textarea value={management.followUpNote} maxLength={1000} rows={2} onChange={(event) => setManagement((previous) => ({ ...previous, followUpNote: event.target.value }))} className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm" placeholder="Optional note for this follow-up" />
+                    </label>
+                    {selected.followUps?.length > 0 && (
+                      <div className="space-y-2">
+                        <p className="text-xs font-semibold text-gray-600">Follow-up history</p>
+                        {selected.followUps.map((followUp, index) => (
+                          <p key={`${followUp.createdAt}-${index}`} className="rounded bg-white p-2 text-xs text-gray-600">
+                            {new Date(followUp.createdAt).toLocaleString()} — {followUp.note}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+                    {managementError && <p role="alert" className="text-xs text-red-600">{managementError}</p>}
+                    {managementSaved && <p role="status" className="text-xs text-green-700">Inquiry updated.</p>}
+                    <button type="submit" disabled={savingManagement} className="rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-60">
+                      {savingManagement ? "Saving..." : "Save Follow-up"}
+                    </button>
+                  </form>
                 )}
                 <div className={`rounded-lg px-4 py-3 text-xs flex items-center gap-2
                   ${exp.isExpired ? "bg-red-50 border border-red-200 text-red-600"
@@ -459,6 +584,15 @@ export default function AdminSubmissions() {
           })() : (
             <div className="bg-white border border-dashed border-gray-200 rounded-xl p-16 text-center text-gray-400 text-sm h-fit">
               Select a message to view details
+            </div>
+          )}
+          {filtered.length > 0 && (
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3">
+              <p className="text-xs text-gray-500">Showing {((page - 1) * pageSize) + 1}–{Math.min(page * pageSize, filtered.length)} of {filtered.length}</p>
+              <div className="flex gap-2">
+                <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={page === 1} className="rounded border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-700 disabled:opacity-40">Previous</button>
+                <button type="button" onClick={() => setPage((current) => Math.min(pageCount, current + 1))} disabled={page === pageCount} className="rounded border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-700 disabled:opacity-40">Next</button>
+              </div>
             </div>
           )}
         </div>

@@ -17,6 +17,9 @@ import BlogDetail from './pages/BlogDetail';
 import ServicesQuotePage from './pages/ServicesQuote';
 import PortfolioPage from './pages/Portfolio';
 import Sitemap from './pages/Sitemap';
+import { PlacedStudentsPage, PlacementAssistancePage, StudentStoryPage } from './pages/Placements';
+import StudentReviewsPage from './pages/StudentReviews';
+import { WorkSupportPage, CareerServicePage } from './pages/ServiceDetails';
 import {
   AdminLayout, AdminLogin, AdminDashboard,
   AdminHome, AdminAbout, AdminCourses, AdminCourseDetails,
@@ -25,7 +28,7 @@ import {
   AdminSubmissions, AdminNewsletter, AdminAccounts,
 } from './admin/index';
 
-const WA_NUMBER = "916300275894"; // ← your number: country code + digits
+const WA_NUMBER = "916300275894";
 const WA_MSG = encodeURIComponent("Hi! I'm interested in enrolling at Trivoxa Technologies. Please guide me.");
 
 function CourseDetailsRedirect() {
@@ -55,7 +58,7 @@ function ScrollToTop() {
 function WhatsAppFloat() {
   const { pathname } = useLocation();
   const [hovered, setHovered] = React.useState(false);
-  if (pathname.startsWith('/admin')) return null;
+  if (pathname.startsWith('/admin') || pathname === '/contact') return null;
   return (
     <a
       href={`https://wa.me/${WA_NUMBER}?text=${WA_MSG}`}
@@ -127,6 +130,12 @@ function App() {
             <Route path="/portfolio" element={<PortfolioPage />} />
             <Route path="/portfolio/:category" element={<PortfolioPage />} />
             <Route path="/sitemap" element={<Sitemap />} />
+            <Route path="/placements/placed-students" element={<PlacedStudentsPage />} />
+            <Route path="/placements/placed-students/:slug" element={<StudentStoryPage />} />
+            <Route path="/placements/assistance" element={<PlacementAssistancePage />} />
+            <Route path="/student-reviews" element={<StudentReviewsPage />} />
+            <Route path="/work-support/:type" element={<WorkSupportPage />} />
+            <Route path="/career-assistance/:type" element={<CareerServicePage />} />
 
             {/* ── ADMIN ROUTES ── */}
             <Route path="/admin/login" element={<AdminLogin />} />

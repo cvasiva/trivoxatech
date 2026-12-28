@@ -39,3 +39,47 @@
     @apply flex-1 min-w-0 overflow-x-hidden;
   }
 }
+
+/* Global primary-action brand style.
+   All solid public/admin action buttons and links use Indigo. */
+button.bg-orange-600,
+button.bg-orange-700,
+button.bg-indigo-600,
+button.bg-indigo-700,
+button.bg-indigo-800,
+button[type="submit"].bg-orange-600,
+button[type="submit"].bg-orange-700,
+button[type="submit"].bg-indigo-600,
+button[type="submit"].bg-indigo-700,
+a.bg-orange-600,
+a.bg-orange-700,
+a.bg-indigo-600,
+a.bg-indigo-700,
+a.bg-indigo-800 {
+  background-color: rgb(79 70 229) !important;
+}
+
+button.bg-orange-600:hover,
+button.bg-orange-700:hover,
+button.bg-orange-800:hover,
+button.bg-indigo-600:hover,
+button.bg-indigo-700:hover,
+button.bg-indigo-800:hover,
+button[type="submit"].bg-orange-600:hover,
+button[type="submit"].bg-orange-700:hover,
+button[type="submit"].bg-orange-800:hover,
+button[type="submit"].bg-indigo-600:hover,
+button[type="submit"].bg-indigo-700:hover,
+button[type="submit"].bg-indigo-800:hover,
+a.bg-orange-600:hover,
+a.bg-orange-700:hover,
+a.bg-orange-800:hover,
+a.bg-indigo-600:hover,
+a.bg-indigo-700:hover,
+a.bg-indigo-800:hover,
+.hover\:bg-orange-700:hover,
+.hover\:bg-orange-800:hover,
+.hover\:bg-indigo-700:hover,
+.hover\:bg-indigo-800:hover {
+  background-color: rgb(67 56 202) !important;
+}

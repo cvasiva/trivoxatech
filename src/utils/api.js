@@ -101,6 +101,7 @@ export const api = {
   },
   getSubmissionStats: ()  => request("GET",    "/submissions/stats"),
   markRead:           (id) => request("PATCH",  `/submissions/${id}/read`),
+  updateSubmission:   (id, fields) => request("PATCH", `/submissions/${id}`, fields),
   deleteSubmission:   (id) => request("DELETE", `/submissions/${id}`),
 
   // Visitor tracking (public)

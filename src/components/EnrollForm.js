@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { FaWhatsapp, FaTimes, FaCheckCircle, FaExclamationCircle } from "react-icons/fa";
 import { api } from "../utils/api";
+import courseHubData from "../data/courseHubData.json";
 
-const INITIAL = { name: "", email: "", phone: "", whatsapp: "", course: "", message: "" };
+const INITIAL = { name: "", email: "", phone: "", whatsapp: "", course: "", trainingMode: "Online", message: "" };
 
 function validate(f) {
   const e = {};
@@ -93,7 +94,7 @@ export default function EnrollForm({ courseName = "", onClose }) {
               {onClose && (
                 <button
                   onClick={onClose}
-                  className="mt-6 bg-indigo-600 text-white px-6 py-2 rounded-lg text-sm hover:bg-indigo-700 transition"
+                  className="mt-6 bg-orange-700 text-white px-6 py-2 rounded-lg text-sm hover:bg-orange-800 transition"
                 >
                   Close
                 </button>
@@ -129,6 +130,18 @@ export default function EnrollForm({ courseName = "", onClose }) {
                 />
               </div>
 
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Preferred Training Mode</label>
+                <select
+                  name="trainingMode"
+                  value={form.trainingMode}
+                  onChange={handleChange}
+                  className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                >
+                  {courseHubData.trainingModes.map((mode) => <option key={mode}>{mode}</option>)}
+                </select>
+              </div>
+
               {/* Message */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Message / Query *</label>
@@ -156,7 +169,7 @@ export default function EnrollForm({ courseName = "", onClose }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold text-sm hover:bg-indigo-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-orange-700 text-white py-3 rounded-lg font-semibold text-sm hover:bg-orange-800 transition disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? "Submitting..." : "Submit Application"}
               </button>

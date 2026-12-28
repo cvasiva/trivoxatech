@@ -82,7 +82,7 @@ export default function AdminAccounts() {
                     <td className="px-5 py-3">
                       <span className={`inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full font-medium
                         ${a.role === "superadmin"
-                          ? "bg-purple-50 text-purple-700"
+                          ? "bg-indigo-50 text-indigo-700"
                           : "bg-gray-100 text-gray-600"}`}>
                         {a.role === "superadmin" ? <FaUserShield className="text-[10px]" /> : <FaUser className="text-[10px]" />}
                         {a.role}

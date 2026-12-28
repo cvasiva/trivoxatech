@@ -97,13 +97,12 @@ function CategoryFilter({ active, onChange, blogs, categoriesData }) {
               className={`flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all border ${
                 active === name
                   ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
-                  : "bg-gray-50 border-gray-200 hover:border-indigo-400 hover:bg-indigo-50"
+                  : "bg-gray-50 border-gray-200 text-gray-500 hover:border-indigo-400 hover:bg-indigo-50"
               }`}
-            style={active !== name ? { color: "#6b7280" } : {}}
             >
               {Icon && <Icon className="text-sm shrink-0" />}
               {name}
-              <span className="text-xs px-1.5 py-0.5 rounded-full font-bold bg-gray-100 text-[#6b7280]">{count}</span>
+              <span className="text-xs px-1.5 py-0.5 rounded-full font-bold bg-gray-100 text-gray-500">{count}</span>
             </button>
           );
         })}
@@ -411,17 +410,15 @@ function Sidebar({ d, blogs, activeCategory, onCategoryChange }) {
                 <span className={`text-xs sm:text-sm flex items-center gap-2 transition-colors ${
                   activeCategory === name
                     ? "text-indigo-600 font-semibold"
-                    : "font-medium"
-                }`}
-                style={activeCategory !== name ? { color: "#6b7280" } : {}}>
+                    : "font-medium text-gray-500"
+                }`}>
                   {Icon
                     ? <Icon className={`text-base shrink-0 ${
-                        activeCategory === name ? "text-indigo-600" : ""
+                        activeCategory === name ? "text-indigo-600" : "text-gray-500"
                       }`}
-                      style={activeCategory !== name ? { color: "#6b7280" } : {}}
                     />
                     : <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                        activeCategory === name ? "bg-indigo-600" : "bg-[#6b7280]"
+                        activeCategory === name ? "bg-indigo-600" : "bg-gray-500"
                       }`} />
                   }
                   {name}
@@ -429,9 +426,8 @@ function Sidebar({ d, blogs, activeCategory, onCategoryChange }) {
                 <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
                   activeCategory === name
                     ? "bg-indigo-600 text-white"
-                    : "bg-gray-100"
-                }`}
-                style={activeCategory !== name ? { color: "#6b7280" } : {}}>
+                    : "bg-gray-100 text-gray-500"
+                }`}>
                   {count}
                 </span>
               </li>
@@ -460,7 +456,7 @@ function Sidebar({ d, blogs, activeCategory, onCategoryChange }) {
       </div>
 
       {/* Newsletter */}
-      <div className="bg-gradient-to-br from-indigo-600 to-purple-600 rounded-2xl p-4 sm:p-5 text-white shadow-sm">
+      <div className="bg-gradient-to-br from-indigo-800 to-indigo-950 rounded-2xl p-4 sm:p-5 text-white shadow-sm">
         <h3 className="font-bold text-sm sm:text-base mb-1">{d.sidebar.newsletterTitle}</h3>
         <p className="text-indigo-100 text-xs mb-4 leading-relaxed">{d.sidebar.newsletterDesc}</p>
         {subscribed ? (
@@ -494,7 +490,7 @@ function Sidebar({ d, blogs, activeCategory, onCategoryChange }) {
         <p className="text-gray-500 text-xs mb-4 leading-relaxed">{d.sidebar.careersDesc}</p>
         <button
           onClick={() => navigate("/careers")}
-          className="bg-indigo-600 text-white px-5 py-2 rounded-lg text-xs sm:text-sm font-medium hover:bg-indigo-700 transition w-full"
+          className="bg-indigo-700 text-white px-5 py-2 rounded-lg text-xs sm:text-sm font-medium hover:bg-indigo-800 transition w-full"
         >
           {d.sidebar.careersBtn}
         </button>
@@ -516,7 +512,7 @@ function CTASection({ cta }) {
         alt="Students learning"
         className="w-full h-44 sm:h-56 md:h-72 object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-indigo-900/90 to-purple-900/70 flex flex-col items-center justify-center text-center px-4 sm:px-8 gap-3 sm:gap-4">
+      <div className="absolute inset-0 bg-gradient-to-r from-indigo-900/90 to-indigo-950/90 flex flex-col items-center justify-center text-center px-4 sm:px-8 gap-3 sm:gap-4">
         <h2 className="text-lg sm:text-2xl md:text-3xl font-extrabold text-white max-w-xl leading-snug">
           {cta.heading}
         </h2>

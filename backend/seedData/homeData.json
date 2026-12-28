@@ -18,9 +18,9 @@
     "subheading": "Industry-led programs built for real-world outcomes.",
     "viewAllBtn": "View all courses →",
     "items": [
-      { "id": 1, "title": "Full Stack Web Development (MERN)", "subtitle": "Beginner to advanced with projects", "img": "" },
-      { "id": 2, "title": "Advanced UI/UX Product Design", "subtitle": "Design systems and prototypes", "img": "" },
-      { "id": 3, "title": "Digital Marketing Strategy & Growth", "subtitle": "SEO, Ads, Growth tactics", "img": "" }
+      { "id": 1, "slug": "mern-full-stack-course-training", "title": "MERN Full Stack Course Training", "subtitle": "Full Stack Development", "img": "" },
+      { "id": 17, "slug": "python-full-stack-developer-course-training", "title": "Python Full Stack Developer Course Training", "subtitle": "Full Stack Development", "img": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?q=80&w=1200" },
+      { "id": 19, "slug": "servicenow-developer-course-training", "title": "ServiceNow Developer Course Training", "subtitle": "ServiceNow", "img": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200" }
     ],
     "enrollBtn": "Enroll",
     "syllabusBtn": "View Syllabus →"
@@ -45,12 +45,12 @@
     { "icon": "FaStar", "value": "4.9/5", "label": "Student Rating" }
   ],
   "testimonials": {
-    "heading": "What Our Community Says",
-    "subheading": "Thousands of success stories from students who pivoted their careers and businesses that scaled their tech.",
+    "heading": "Our Students Testimonial Reviews",
+    "subheading": "Hear from students about their training experience and learning journey.",
     "items": [
-      { "text": "Trivoxa completely changed my career path. The Full Stack course was intense but the mentor support was unmatched. I landed a job at a Fortune 500 company within a month!", "name": "Sarah Jenkins", "role": "Software Engineer at Google", "img": "https://randomuser.me/api/portraits/women/44.jpg" },
-      { "text": "As a startup, we needed a robust e-commerce platform fast. Trivoxa's development team delivered a pixel-perfect solution that doubled our conversion rate in Q3.", "name": "Michael Chen", "role": "CEO of FashionTrend", "img": "https://randomuser.me/api/portraits/men/32.jpg" },
-      { "text": "The UI/UX course is phenomenal. It's not just about tools; it's about thinking like a designer. The portfolio I built during the course got me multiple high-paying offers.", "name": "Aisha Rahman", "role": "Lead Designer at FinTech Solutions", "img": "https://randomuser.me/api/portraits/women/68.jpg" }
+      { "text": "Digital marketing in Trivoxa Technologies is very much interesting with lot of topics like SEO, Google ads, social media marketing, Google analytics, email marketing, affiliate marketing, ORM and much more. All the topics were very much interesting and practical approach. Definitely a kick start for your digital marketing career. Training was very much engaging with daily task and assignments. Definitely recommend you to join Trivoxa Technologies.", "name": "Kushal Reddy", "role": "Digital Marketing Certification Training", "img": "" },
+      { "text": "Trivoxa Technologies python full stack training was incredibly informative, with expert instructors delivering practical insights and real-world examples, enhancing my skills and understanding.", "name": "Mahesh Kudugal", "role": "Python Fullstack Training", "img": "" },
+      { "text": "I have joined Trivoxa Technologies for Java Full Stack Developer. I guarantee that we must get a good knowledge in whatever your role is chooses to be proficient. I started my journey in Jan 2024 at that time I didn't have any knowledge of coding but currently I am doing my own projects very good institute for beginners who want to become a developer.", "name": "Raviranjan", "role": "Java Fullstack Training", "img": "" }
     ]
   },
   "successStories": {

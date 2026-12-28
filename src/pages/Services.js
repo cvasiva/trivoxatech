@@ -12,7 +12,7 @@ const iconMap = { FaGlobe, FaPalette, FaBullhorn, FaBolt, FaChartLine };
 function HeroSection({ d }) {
   const navigate = useNavigate();
   return (
-    <section className="bg-[#f8f9fc] py-12 sm:py-16 lg:py-20">
+    <section className="bg-slate-50 py-12 sm:py-16 lg:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <div>
           <span className="bg-indigo-100 text-indigo-600 px-3 py-1 rounded-full text-xs font-medium">{d.hero.eyebrow}</span>
@@ -21,7 +21,7 @@ function HeroSection({ d }) {
           </h1>
           <p className="text-gray-500 mt-4 text-sm sm:text-base max-w-lg">{d.hero.paragraph}</p>
           <div className="flex flex-wrap gap-3 mt-6">
-            <button onClick={() => navigate("/servicesquote")} className="bg-indigo-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium">
+            <button onClick={() => navigate("/servicesquote")} className="bg-indigo-700 text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-indigo-800">
               {d.hero.primaryBtn}
             </button>
             <button className="border px-5 py-2.5 rounded-lg bg-white text-sm font-medium">{d.hero.secondaryBtn}</button>
@@ -53,7 +53,7 @@ function ServicesSection({ d }) {
           {d.services.items.map((s, i) => {
             const Icon = iconMap[s.icon] || FaGlobe;
             return (
-              <div key={i} className="bg-[#fafafa] border rounded-xl p-5 sm:p-6 text-left flex flex-col">
+              <div key={i} className="bg-white border rounded-xl p-5 sm:p-6 text-left flex flex-col">
                 <div className="w-10 h-10 flex items-center justify-center bg-indigo-100 text-indigo-600 rounded-lg shrink-0">
                   <Icon />
                 </div>
@@ -67,7 +67,7 @@ function ServicesSection({ d }) {
                   ))}
                 </ul>
                 <button onClick={() => navigate("/servicesquote", { state: { service: s.title } })}
-                  className="w-full mt-5 bg-indigo-600 text-white py-2.5 rounded text-sm font-medium">
+                  className="w-full mt-5 bg-indigo-700 text-white py-2.5 rounded text-sm font-medium hover:bg-indigo-800">
                   {d.services.quoteBtn}
                 </button>
                 <button className="w-full mt-2 border py-2.5 rounded bg-white text-sm font-medium">{d.services.demoBtn}</button>
@@ -83,7 +83,7 @@ function ServicesSection({ d }) {
 /* ================= LIFECYCLE ================= */
 function LifecycleSection({ d }) {
   return (
-    <section className="bg-[#f1f3ff] py-12 sm:py-16 lg:py-20">
+    <section className="bg-indigo-50 py-12 sm:py-16 lg:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <span className="bg-indigo-100 text-indigo-600 px-3 py-1 rounded-full text-xs font-medium">{d.lifecycle.eyebrow}</span>
         <h3 className="text-xl sm:text-2xl font-semibold mt-4">{d.lifecycle.heading}</h3>
@@ -124,9 +124,9 @@ function TeamSection({ d }) {
               );
             })}
           </div>
-          <button className="mt-6 bg-indigo-600 text-white px-5 py-2.5 rounded text-sm font-medium">{d.team.btn}</button>
+          <button className="mt-6 bg-indigo-700 text-white px-5 py-2.5 rounded text-sm font-medium hover:bg-indigo-800">{d.team.btn}</button>
         </div>
-        <div className="bg-[#fafafa] border rounded-xl p-6 grid grid-cols-2 gap-6 text-center">
+        <div className="bg-white border rounded-xl p-6 grid grid-cols-2 gap-6 text-center">
           {d.team.members.map((m, i) => (
             <div key={i}>
               <img src={m.img} alt={m.name} className="w-14 h-14 sm:w-16 sm:h-16 rounded-full mx-auto object-cover" />

@@ -149,7 +149,7 @@ export default function BlogDetail() {
             </div>
 
             {/* ENROLL CTA BANNER */}
-            <div className="my-10 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-8 text-white flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div className="my-10 bg-gradient-to-r from-indigo-600 to-indigo-600 rounded-2xl p-8 text-white flex flex-col sm:flex-row items-center justify-between gap-6">
               <div>
                 <h3 className="text-xl font-bold">Ready to master {blog.tag}?</h3>
                 <p className="text-indigo-100 text-sm mt-1">Join thousands of students learning in-demand tech skills at Trivoxa Technologies.</p>

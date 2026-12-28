@@ -94,7 +94,7 @@ const CTAForm = () => {
         </div>
 
         <button type="submit" disabled={loading}
-          className="w-full bg-indigo-600 text-white px-4 py-3 rounded-lg hover:bg-indigo-700 transition-colors font-semibold mt-2 disabled:opacity-50 disabled:cursor-not-allowed">
+          className="w-full bg-orange-700 text-white px-4 py-3 rounded-lg hover:bg-orange-800 transition-colors font-semibold mt-2 disabled:opacity-50 disabled:cursor-not-allowed">
           {loading ? "Booking..." : "Reserve My Spot Now"}
         </button>
       </form>

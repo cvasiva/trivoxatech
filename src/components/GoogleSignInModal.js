@@ -63,14 +63,14 @@ export default function LeadPopup() {
       <div className="w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden border border-gray-100" style={{ backgroundColor: "#faf5ff" }}>
 
         {/* Header — matches website indigo */}
-        <div className="bg-gradient-to-r from-purple-500 to-indigo-600 px-6 py-5 relative">
+        <div className="bg-gradient-to-r from-indigo-500 to-indigo-600 px-6 py-5 relative">
           {/* <button onClick={dismiss}
             className="absolute top-4 right-4 text-white hover:text-white transition">
             <FaTimes className="text-sm" />
           </button> */}
-          <p className="text-xs font-semibold text-purple-200 uppercase tracking-widest mb-1">Free Enrollment</p>
+          <p className="text-xs font-semibold text-indigo-200 uppercase tracking-widest mb-1">Free Enrollment</p>
           <h2 className="text-white font-bold text-lg leading-snug">Get Free Course Updates</h2>
-          <p className="text-purple-100 text-xs mt-1">Join 500+ learners already improving their skills.</p>
+          <p className="text-indigo-100 text-xs mt-1">Join 500+ learners already improving their skills.</p>
         </div>
 
         {/* Form */}
@@ -133,7 +133,7 @@ export default function LeadPopup() {
               )}
 
               <button type="submit" disabled={loading}
-                className="w-full bg-gradient-to-r from-purple-500 to-indigo-600 hover:opacity-90 text-white py-2.5 rounded-lg text-sm font-semibold transition disabled:opacity-60 mt-1">
+                className="w-full bg-gradient-to-r from-orange-700 to-orange-800 hover:opacity-90 text-white py-2.5 rounded-lg text-sm font-semibold transition disabled:opacity-60 mt-1">
                 {loading ? "Submitting..." : "Get Free Updates"}
               </button>
 

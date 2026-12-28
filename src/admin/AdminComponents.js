@@ -80,7 +80,7 @@ export function ImageField({ label, value, onChange, hint }) {
       <Input value={value} onChange={onChange} placeholder="https://..." />
       {value && (
         <div className="mt-2 rounded-lg overflow-hidden border border-gray-200 h-32 bg-gray-100">
-          <img src={value} alt="preview" className="w-full h-full object-cover" onError={(e) => { e.target.style.display = "none"; }} />
+          <img src={value} alt="preview" className="w-full h-full object-contain" onError={(e) => { e.target.style.display = "none"; }} />
         </div>
       )}
     </Field>
@@ -205,9 +205,9 @@ export function SeoSection({ data, update, altTagFields = [] }) {
       {altTagFields.length > 0 && (
         <div>
           <p className="text-[11px] font-bold text-indigo-500 uppercase tracking-widest mb-3">Image Alt Tags</p>
-          <div className="flex items-center gap-2 mb-3 px-3 py-2 bg-blue-50 border border-blue-200 rounded-lg">
-            <span className="text-blue-500 text-xs">🖼️</span>
-            <p className="text-xs text-blue-700 font-medium">Alt tags describe images to search engines and screen readers. Be descriptive and include keywords naturally.</p>
+          <div className="flex items-center gap-2 mb-3 px-3 py-2 bg-indigo-50 border border-indigo-200 rounded-lg">
+            <span className="text-indigo-500 text-xs">🖼️</span>
+            <p className="text-xs text-indigo-700 font-medium">Alt tags describe images to search engines and screen readers. Be descriptive and include keywords naturally.</p>
           </div>
           <div className="space-y-3">
             {altTagFields.map(({ key, label, hint }) => (

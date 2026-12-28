@@ -50,7 +50,7 @@ function StickyBack() {
 /* ================= HERO ================= */
 function HeroSection() {
   return (
-    <section className="bg-[#f7f8fc] py-12 sm:py-16 lg:py-20">
+    <section className="bg-slate-50 py-12 sm:py-16 lg:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
 
         {/* LEFT */}
@@ -71,7 +71,7 @@ function HeroSection() {
           </p>
 
           <div className="flex flex-wrap gap-3 mt-6">
-            <button className="bg-indigo-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium">
+            <button className="border border-indigo-600 bg-white text-indigo-700 px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-indigo-50">
               Book Free Demo
             </button>
             <button className="border px-5 py-2.5 rounded-lg bg-white text-sm font-medium">
@@ -143,7 +143,7 @@ function ProblemSection() {
 /* ================= FEATURES ================= */
 function FeaturesSection() {
   return (
-    <section className="bg-[#f7f8fc] py-12 sm:py-16 lg:py-20">
+    <section className="bg-slate-50 py-12 sm:py-16 lg:py-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
 
         <h2 className="text-2xl sm:text-3xl font-semibold">Comprehensive Scope of Work</h2>
@@ -170,7 +170,7 @@ function FeaturesSection() {
 /* ================= STATS ================= */
 function StatsSection() {
   return (
-    <section className="bg-gradient-to-r from-indigo-500 to-purple-500 py-10 sm:py-12 text-white">
+    <section className="bg-gradient-to-r from-indigo-900 to-indigo-950 py-10 sm:py-12 text-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
         {stats.map((s, i) => (
           <div key={i}>
@@ -214,7 +214,7 @@ function PricingSection() {
                   </li>
                 ))}
               </ul>
-              <button className="mt-5 w-full bg-indigo-600 text-white py-2.5 rounded text-sm font-medium">
+              <button className="mt-5 w-full bg-indigo-700 text-white py-2.5 rounded text-sm font-medium hover:bg-indigo-800">
                 Select Plan
               </button>
             </div>
@@ -228,7 +228,7 @@ function PricingSection() {
 /* ================= TESTIMONIAL ================= */
 function TestimonialSection() {
   return (
-    <section className="bg-[#f7f8fc] py-12 sm:py-16 lg:py-20 text-center">
+    <section className="bg-slate-50 py-12 sm:py-16 lg:py-20 text-center">
       <div className="max-w-2xl mx-auto px-4 sm:px-6">
         <FaQuoteRight className="mx-auto text-indigo-200 text-3xl mb-4" />
         <p className="text-base sm:text-lg font-medium leading-relaxed">
@@ -300,7 +300,7 @@ function FormSection() {
 
   if (submitted) {
     return (
-      <section className="bg-[#eef0ff] py-12 sm:py-16 lg:py-20">
+      <section className="bg-indigo-50 py-12 sm:py-16 lg:py-20">
         <div className="max-w-md mx-auto px-4 sm:px-6 text-center">
           <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto">
             <FaCheckCircle className="text-green-500 text-3xl" />
@@ -320,7 +320,7 @@ function FormSection() {
   }
 
   return (
-    <section className="bg-[#eef0ff] py-12 sm:py-16 lg:py-20">
+    <section className="bg-indigo-50 py-12 sm:py-16 lg:py-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
 
         {/* LEFT */}
@@ -453,7 +453,7 @@ function FormSection() {
             {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
           </div>
 
-          <button type="submit" disabled={loading} className="w-full bg-indigo-600 text-white py-3 rounded-lg text-sm font-medium hover:bg-indigo-700 transition disabled:opacity-50 disabled:cursor-not-allowed">
+          <button type="submit" disabled={loading} className="w-full bg-indigo-700 text-white py-3 rounded-lg text-sm font-medium hover:bg-indigo-800 transition disabled:opacity-50 disabled:cursor-not-allowed">
             {loading ? "Submitting..." : "Get My Free Quote →"}
           </button>
 

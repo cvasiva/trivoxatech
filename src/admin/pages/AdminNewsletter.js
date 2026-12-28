@@ -18,7 +18,7 @@ function ExpiryBadge({ createdAt }) {
     </span>
   );
   if (isWarning) return (
-    <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-orange-100 text-orange-600 font-medium whitespace-nowrap">
+    <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-600 font-medium whitespace-nowrap">
       <FaClock className="text-[8px]" /> {daysLeft} day{daysLeft !== 1 ? "s" : ""} left
     </span>
   );
@@ -251,7 +251,7 @@ export default function AdminNewsletter() {
                 const exp = expiryInfo(dt);
                 return (
                   <tr key={s.id} className={`hover:bg-gray-50 transition
-                    ${checkedIds.has(s.id) ? "bg-indigo-50" : exp.isExpired ? "bg-red-50/40" : exp.isWarning ? "bg-orange-50/30" : ""}`}>
+                    ${checkedIds.has(s.id) ? "bg-indigo-50" : exp.isExpired ? "bg-red-50/40" : exp.isWarning ? "bg-yellow-50/50" : ""}`}>
                     <td className="px-5 py-3">
                       <input type="checkbox" checked={checkedIds.has(s.id)} onChange={() => toggleCheck(s.id)}
                         className="w-4 h-4 rounded border-gray-300 text-indigo-600 cursor-pointer" />
@@ -278,7 +278,7 @@ export default function AdminNewsletter() {
           <div className="px-5 py-3 border-t border-gray-100 flex items-center justify-between flex-wrap gap-2">
             <div className="flex gap-4 text-xs text-gray-400">
               <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-red-100 inline-block" /> Expired</span>
-              <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-orange-100 inline-block" /> Expiring soon</span>
+              <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-yellow-100 inline-block" /> Expiring soon</span>
             </div>
             <p className="text-xs text-gray-400">Showing {filtered.length} of {subscribers.length}</p>
           </div>

@@ -1,86 +1,114 @@
-import React, { createContext, useContext } from "react";
+import React, { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  FaUsers, FaBriefcase, FaGraduationCap, FaStar,
-  FaCode, FaGlobe, FaShieldAlt, FaMobileAlt, FaBriefcase as FaBag,
-  FaGraduationCap as FaGrad, FaLaptopCode,
+  FaArrowLeft, FaArrowRight, FaBriefcase, FaCheck, FaChevronDown,
+  FaChalkboardTeacher, FaCode, FaComments, FaLinkedin, FaLaptopCode,
+  FaSearch, FaFileAlt, FaProjectDiagram,
+  FaLaptop, FaCheckCircle, FaGlobe, FaShieldAlt, FaMobileAlt, FaUsers,
+  FaExclamationCircle, FaDatabase,
+  FaBug, FaNetworkWired,
 } from "react-icons/fa";
 import Footer from "../components/Footer";
+// import CourseArtwork from "../components/CourseArtwork";
 import hero from "../images/hero.jpg";
-import infoclass from "../images/infoclass.jpg";
-import erfolgreich from "../images/Erfolgreich.jpg";
-import fullstack from "../images/fullstack.jpg";
-import uxuidesign from "../images/uxuidesign.jpg";
-import digitalM from "../images/digitalM.jpg";
-import staticD from "../data/homeData.json";
-import { allCourses } from "../data/courseData";
+import fullstackImage from "../images/fullstack.jpg";
+import uiUxImage from "../images/uxuidesign.jpg";
+import digitalMarketingImage from "../images/digitalM.jpg";
+import courseHubData from "../data/courseHubData.json";
 import useSchema from "../hooks/useSchema";
-import usePageData from "../hooks/usePageData";
 import usePageMeta from "../hooks/usePageMeta";
+import { api } from "../utils/api";
 
-const toSlug = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+// const courseCategories = [
+//   "All Courses",
+//   "Full Stack Development",
+//   "AI & Generative AI",
+//   "Software Testing",
+//   "Cloud & DevOps",
+//   "Data Engineering",
+//   "Enterprise Technologies",
+//   "Design & Marketing",
+// ];
 
-// Resolve slug by matching course id from courseData.js
-const getCourseSlug = (id) => {
-  const course = allCourses.find((c) => c.id === id);
-  return course ? (course.slug || toSlug(course.title)) : null;
-};
+// const popularCourses = [
+//   "mern-full-stack-course-training",
+//   "python-full-stack-ai-course-training",
+//   "java-full-stack-ai-course-training",
+//   "generative-ai-genai-course-training",
+//   "playwright-automation-testing-course-training",
+//   "aws-cloud-computing-course-training",
+//   "snowflake-data-engineering-course-training",
+//   "ui-ux-design-course-training",
+// ];
 
-const iconMap = { FaUsers, FaBriefcase, FaGraduationCap, FaStar, FaGrad, FaLaptopCode };
-const localImgMap = { 1: fullstack, 2: uxuidesign, 3: digitalM };
-const D = createContext(staticD);
-const useD = () => useContext(D);
+const learningSteps = [
+  ["Career Counseling", "Discuss your goals and choose an appropriate learning path."],
+  ["Technology Fundamentals", "Build a strong foundation in the tools and concepts used in your course."],
+  ["Practical Training", "Learn through guided coding labs, exercises, and instructor feedback."],
+  ["Real-World Projects", "Apply skills to practical applications and portfolio-ready project work."],
+  ["Interview Preparation", "Practice technical questions, scenarios, mock interviews, and explanations."],
+  ["Career Assistance", "Improve your resume, professional profiles, and interview readiness."],
+];
 
-/* ================= HERO ================= */
+const workSupportCourses = [
+  "java-full-stack-developer-course-training",
+  "python-full-stack-developer-course-training",
+  "mern-full-stack-course-training",
+  "mean-full-stack-course-training",
+  "playwright-automation-testing-course-training",
+];
+
+const faqs = [
+  ["Which course is suitable for beginners?", "Beginners can start with MERN or Java/Python Full Stack, React, UI/UX, or other fundamentals-based courses. A counsellor can recommend a track after discussing your goals."],
+  ["Do you provide online and offline training?", "Online and classroom options are listed in the course catalog. Availability is confirmed for each batch."],
+  ["Do I need programming knowledge before joining?", "No prior programming knowledge is required for beginner-suitable courses. Course prerequisites are explained before enrollment."],
+  ["Will I work on real-world projects?", "Yes. Course projects and assignments are designed to provide practical application and project walkthrough experience."],
+  ["Is interview preparation included?", "Included interview preparation depends on the course and may cover technical questions, coding practice, mock interviews, and project explanation."],
+  ["Do you provide course completion certificates?", "Course completion certificates are issued according to the applicable course policy. External certifications or exam vouchers are only included if confirmed."],
+  ["Which technologies are available for work support?", "Work support is currently available for Java Full Stack, Python Full Stack, MERN Full Stack, MEAN Full Stack, and Playwright Automation Testing."],
+  ["How can I book a free demo?", "Use the demo form on this page or contact the team. A course advisor can discuss your goals and available learning options."],
+  ["What are the course fees and payment options?", "Course fees and available payment options are shown in the course information and confirmed by a counsellor before enrollment."],
+];
+
 function HeroSection() {
-  const d = useD();
   const navigate = useNavigate();
+  const scrollToDemo = () => document.getElementById("free-demo")?.scrollIntoView({ behavior: "smooth" });
   return (
-    <section className="relative overflow-hidden bg-gradient-to-r from-indigo-50 via-white to-purple-50 py-8 sm:py-12 md:py-16 lg:py-20 2xl:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          <div>
-            <span className="inline-block bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-semibold px-3 py-1 rounded-full mb-4">
-              {d.hero.eyebrow}
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-extrabold text-gray-900 leading-tight mb-5">
-              {d.hero.title}{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">
-                {d.hero.highlight}
-              </span>
-            </h1>
-            <p className="text-sm sm:text-base lg:text-lg text-gray-700 mb-7 max-w-xl leading-relaxed">
-              {d.hero.subtitle}
+    <section className="relative overflow-hidden bg-gradient-to-br from-orange-50 via-white to-indigo-50 py-12 sm:py-16 lg:py-20">
+      <div className="page-container">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr]">
+          <div className="max-w-2xl">
+            <p className="mb-4 inline-flex rounded-full border border-indigo-100 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-indigo-700 shadow-sm">
+              Learn. Practice. Build Your Career.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 mb-7">
-              <button onClick={() => navigate("/courses")} id="enroll" className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-sm font-medium rounded-lg shadow-lg hover:opacity-95 transition">
-                {d.hero.primaryBtn}
+            <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
+              Master In-Demand <span className="text-orange-600">IT Skills.</span> Build Your Future.
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">
+              Learn industry-relevant technologies through expert-led training, hands-on projects, real-world scenarios, and personalized career guidance.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <button onClick={() => navigate("/courses")} className="inline-flex items-center justify-center rounded-lg bg-orange-700 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-200 transition hover:bg-orange-800">
+                Explore Courses
               </button>
-              <button onClick={() => navigate("/contact")} id="book-free-demo" className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-50 transition">
-                {d.hero.secondaryBtn}
+              <button onClick={scrollToDemo} className="inline-flex items-center justify-center rounded-lg border border-indigo-600 bg-white px-6 py-3.5 text-sm font-bold text-indigo-700 transition hover:bg-indigo-50">
+                Book Free Demo
               </button>
             </div>
-            <div className="flex items-center gap-3">
-              <div className="flex -space-x-3">
-                {[21, 22, 23, 24].map((i) => (
-                  <img key={i} src={`https://randomuser.me/api/portraits/men/${i}.jpg`} className="w-8 h-8 rounded-full border-2 border-white" alt="" />
-                ))}
-              </div>
-              <p className="text-xs sm:text-sm text-gray-600">{d.hero.statsText}</p>
+            <div className="mt-8 grid grid-cols-2 gap-3 text-sm text-slate-700 sm:flex sm:flex-wrap sm:gap-6">
+              {["Online & Classroom", "Experienced Mentors", "Real-World Projects", "Career Assistance"].map((item) => (
+                <span key={item} className="flex items-center gap-2"><FaCheck className="text-indigo-600" />{item}</span>
+              ))}
             </div>
           </div>
-          <div className="flex justify-center lg:justify-end mt-6 lg:mt-0">
-            <div className="relative w-full max-w-md lg:max-w-lg">
-              <div className="absolute -inset-4 rounded-3xl" style={{ background: "linear-gradient(90deg,rgba(99,102,241,.08),rgba(139,92,246,.06))", transform: "rotate(-3deg)" }} />
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-white">
-                <img src={hero} alt="hero" className="w-full h-64 sm:h-80 lg:h-96 object-cover" />
-              </div>
-              <div className="absolute -left-4 sm:-left-6 -bottom-4 sm:-bottom-6 bg-white rounded-xl shadow-md px-4 py-3 flex items-center gap-3 w-60">
-                <svg className="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4" /></svg>
-                <div>
-                  <p className="text-sm font-semibold text-gray-800">{d.hero.badge.value}</p>
-                  <p className="text-xs text-gray-500">{d.hero.badge.label}</p>
-                </div>
+          <div className="relative">
+            <div className="absolute -inset-3 rounded-[2rem] bg-indigo-100/60 -rotate-2" />
+            <img src={hero} alt="Students participating in practical IT training" className="relative h-[320px] w-full rounded-[1.5rem] object-cover shadow-2xl sm:h-[420px]" />
+            <div className="absolute -bottom-5 left-4 right-4 flex items-center justify-between rounded-xl border border-slate-100 bg-white p-4 shadow-xl sm:left-[-20px] sm:right-auto sm:w-[310px]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"><FaLaptopCode /></div>
+              <div className="ml-3 mr-auto">
+                <p className="text-sm font-bold text-slate-900">Hands-on learning</p>
+                <p className="text-xs text-slate-500">Practice, projects, and mentorship</p>
               </div>
             </div>
           </div>
@@ -90,51 +118,193 @@ function HeroSection() {
   );
 }
 
-/* ================= TRUSTED ================= */
-function TrustedSection() {
-  const d = useD();
-  const icons = [FaCode, FaGlobe, FaShieldAlt, FaMobileAlt, FaUsers, FaBag];
+function TrustedTechnologySection() {
+  const icons = [FaCode, FaGlobe, FaShieldAlt, FaMobileAlt, FaUsers, FaBriefcase];
   return (
-    <section className="py-8 sm:py-10 bg-gray-50 border-t border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p className="text-xs tracking-widest text-gray-500 font-semibold mb-6 uppercase">{d.trusted.label}</p>
-        <div className="flex items-center justify-center gap-8 sm:gap-12 lg:gap-16 flex-wrap">
-          {icons.map((Icon, i) => <Icon key={i} className="w-6 h-6 sm:w-7 sm:h-7 text-gray-400" />)}
+    <section className="border-t border-slate-100 bg-slate-50 py-8 sm:py-10">
+      <div className="page-container text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500 sm:text-sm">
+          Trusted by Industry Leaders &amp; Innovators
+        </p>
+        <div className="mt-6 flex items-center justify-center gap-8 sm:gap-12 lg:gap-16">
+          {icons.map((Icon, index) => (
+            <Icon key={index} aria-hidden="true" className="h-7 w-7 text-slate-400 sm:h-8 sm:w-8" />
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-/* ================= COURSES ================= */
-function CoursesSection() {
-  const d = useD();
+function FeaturedCoursesSection() {
   const navigate = useNavigate();
+  const featuredCourses = [
+    {
+      title: "Full Stack Web Development (MERN)",
+      subtitle: "Beginner to advanced with projects",
+      image: fullstackImage,
+      slug: "mern-full-stack-course-training",
+      alt: "Full stack web development with MERN technologies",
+    },
+    {
+      title: "Advanced UI/UX Product Design",
+      subtitle: "Design systems and prototypes",
+      image: uiUxImage,
+      slug: "ui-ux-design-course-training",
+      alt: "Advanced UI UX product design course",
+    },
+    {
+      title: "Digital Marketing Strategy & Growth",
+      subtitle: "SEO, Ads, Growth tactics",
+      image: digitalMarketingImage,
+      slug: "digital-marketing-course-training",
+      alt: "Digital marketing strategy and growth course",
+    },
+  ];
+
   return (
-    <section className="py-12 sm:py-16 lg:py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+    <section className="section-pad bg-white">
+      <div className="page-container">
+        <div className="flex items-end justify-between gap-6">
           <div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900">{d.courses.heading}</h2>
-            <p className="text-sm sm:text-base text-gray-500 mt-2">{d.courses.subheading}</p>
+            <h2 className="text-3xl font-extrabold text-slate-950 sm:text-4xl">Explore Top-Tier Courses</h2>
+            <p className="mt-3 text-base text-slate-500">Industry-led programs built for real-world outcomes.</p>
           </div>
-          <button onClick={() => navigate("/courses")} className="text-indigo-600 text-sm font-semibold hover:underline whitespace-nowrap">
-            {d.courses.viewAllBtn}
+          <button
+            type="button"
+            onClick={() => navigate("/courses")}
+            className="hidden shrink-0 text-sm font-semibold text-indigo-600 hover:text-indigo-800 sm:inline-flex"
+          >
+            View all courses <span aria-hidden="true" className="ml-1">→</span>
           </button>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {d.courses.items.map((c) => (
-            <div key={c.id} className="bg-white border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition">
-              <img src={c.img || localImgMap[c.id]} alt={c.title} className="w-full h-44 sm:h-48 object-cover" />
+
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {featuredCourses.map((course) => (
+            <article key={course.slug} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_10px_24px_rgba(15,23,42,0.10)]">
+              <img
+                src={course.image}
+                alt={course.alt}
+                loading="lazy"
+                className="h-52 w-full object-cover"
+              />
               <div className="p-5">
-                <h3 className="font-semibold text-gray-900 text-base leading-snug">{c.title}</h3>
-                <p className="text-sm text-gray-500 mt-1">{c.subtitle}</p>
-                <div className="flex gap-3 mt-4">
-                  <button onClick={() => navigate(`/courses/${getCourseSlug(c.id)}`)} className="flex-1 bg-indigo-600 text-white text-sm py-2 rounded-lg hover:bg-indigo-700 transition">{d.courses.enrollBtn}</button>
-                  <button onClick={() => navigate(`/courses/${getCourseSlug(c.id)}`)} className="flex-1 border text-sm py-2 rounded-lg hover:bg-gray-50 transition">{d.courses.syllabusBtn}</button>
+                <h3 className="text-lg font-bold text-slate-950">{course.title}</h3>
+                <p className="mt-2 text-sm text-slate-500">{course.subtitle}</p>
+                <div className="mt-5 grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/courses/${course.slug}`)}
+                    className="rounded-lg bg-orange-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-orange-800"
+                  >
+                    Enroll
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/courses/${course.slug}`)}
+                    className="rounded-lg border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-800 transition hover:border-indigo-300 hover:text-indigo-700"
+                  >
+                    View Syllabus <span aria-hidden="true">→</span>
+                  </button>
                 </div>
               </div>
-            </div>
+            </article>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => navigate("/courses")}
+          className="mt-7 w-full rounded-lg border border-indigo-200 py-3 text-sm font-semibold text-indigo-600 sm:hidden"
+        >
+          View all courses →
+        </button>
+      </div>
+    </section>
+  );
+}
+
+// function CoursesSection() {
+//   const navigate = useNavigate();
+//   const [category, setCategory] = useState("All Courses");
+//   const visible = courseHubData.courses.filter((course) =>
+//     category === "All Courses"
+//       ? popularCourses.includes(course.slug)
+//       : course.category === category
+//   ).slice(0, 8);
+
+//   return (
+//     <section className="section-pad bg-white">
+//       <div className="page-container">
+//         <div className="max-w-3xl">
+//           <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-600">Explore Courses</p>
+//           <h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">Explore Our Job-Oriented IT Courses</h2>
+//           <p className="mt-3 text-slate-600">Choose the right technology, develop practical skills, and prepare for real-world career opportunities.</p>
+//         </div>
+//         <div className="mt-7 flex gap-2 overflow-x-auto pb-3">
+//           {courseCategories.map((item) => (
+//             <button key={item} onClick={() => setCategory(item)} className={`whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition ${category === item ? "border-indigo-600 bg-indigo-600 text-white" : "border-slate-200 bg-white text-slate-600 hover:border-indigo-300"}`}>
+//               {item}
+//             </button>
+//           ))}
+//         </div>
+//         {visible.length ? (
+//           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+//             {visible.map((course) => (
+//               <article key={course.id} className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+//                 <CourseArtwork course={course} className="h-44 w-full" />
+//                 <div className="flex flex-1 flex-col p-5">
+//                   <h3 className="min-h-[48px] text-base font-bold leading-6 text-slate-950">{course.title}</h3>
+//                   <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-indigo-600">{course.category}</p>
+//                   <div className="mt-3 space-y-2 text-sm text-slate-600">
+//                     <p className="flex items-center gap-2"><FaClock className="text-indigo-500" />{course.duration}</p>
+//                     <p>Level: {course.level}</p>
+//                     <p>Mode: {(course.trainingModes || []).join(", ")}</p>
+//                   </div>
+//                   <div className="mt-5 grid grid-cols-2 gap-2">
+//                     <button onClick={() => navigate(`/courses/${course.slug}`)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 hover:border-indigo-400 hover:text-indigo-700">View Syllabus</button>
+//                     <button onClick={() => navigate(`/courses/${course.slug}`)} className="rounded-lg bg-orange-700 px-3 py-2 text-xs font-bold text-white hover:bg-orange-800">Enroll Now</button>
+//                   </div>
+//                 </div>
+//               </article>
+//             ))}
+//           </div>
+//         ) : (
+//           <p className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-600">Courses in this category are available from the course catalogue. <button onClick={() => navigate("/courses")} className="font-bold text-indigo-600">View all courses</button></p>
+//         )}
+//         <div className="mt-8 text-center">
+//           <button onClick={() => navigate("/courses")} className="inline-flex items-center gap-2 rounded-lg border border-indigo-600 px-6 py-3 text-sm font-bold text-indigo-700 transition hover:bg-indigo-50">
+//             View All Courses <FaArrowRight />
+//           </button>
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
+
+function WhyChooseSection() {
+  const features = [
+    [FaChalkboardTeacher, "Experienced IT Mentors", "Learn from professionals with practical industry experience."],
+    [FaCode, "Hands-on Learning", "Practice concepts through coding exercises and assignments."],
+    [FaProjectDiagram, "Real-World Projects", "Build applications based on practical business scenarios."],
+    [FaNetworkWired, "Structured Learning Roadmaps", "Progress from fundamentals to advanced concepts."],
+    [FaLaptop, "Flexible Learning", "Choose from available online and classroom learning options."],
+    [FaComments, "Career Preparation", "Get guidance on interviews, resumes, and professional profiles."],
+  ];
+  return (
+    <section className="section-pad bg-slate-50">
+      <div className="page-container">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="text-3xl font-extrabold text-slate-950 sm:text-4xl">Learn Skills That Matter in the Real World</h2>
+          <p className="mt-3 text-slate-600">Our training programs focus on practical knowledge, industry expectations, and professional development.</p>
+        </div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map(([Icon, title, text]) => (
+            <article key={title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"><Icon /></div>
+              <h3 className="mt-4 font-bold text-slate-900">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+            </article>
           ))}
         </div>
       </div>
@@ -142,108 +312,21 @@ function CoursesSection() {
   );
 }
 
-/* ================= INFO ================= */
-function InfoSection() {
-  const d = useD();
-  const navigate = useNavigate();
+function LearningJourneySection() {
   return (
-    <section className="bg-gradient-to-br from-indigo-50 via-white to-purple-50 py-12 sm:py-16 lg:py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
-          <div className="grid grid-cols-1 gap-4">
-            <div className="flex flex-col sm:flex-row gap-4 items-end">
-              <div className="bg-[#25F4F41A] rounded-lg flex items-center justify-center h-56 w-full shadow-md">
-                <FaGlobe className="text-6xl text-[#25F4F4FF]" />
-              </div>
-              <div className="rounded-lg overflow-hidden shadow-md h-56 w-full">
-                <img src={d.info.img1 || infoclass} alt="class" className="w-full h-full object-cover" />
-              </div>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-4 items-start">
-              <div className="rounded-lg overflow-hidden shadow-md h-56 w-full">
-                <img src={d.info.img2 || erfolgreich} alt="project" className="w-full h-full object-cover" />
-              </div>
-              <div className="bg-[#6161EA1A] rounded-lg flex items-center justify-center h-56 w-full shadow-md">
-                <FaCode className="text-6xl text-indigo-600" />
-              </div>
-            </div>
-          </div>
-          <div className="space-y-5">
-            <p className="text-indigo-600 font-semibold text-sm">{d.info.eyebrow}</p>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 leading-tight">{d.info.heading}</h2>
-            <p className="text-sm sm:text-base text-gray-700 leading-relaxed">{d.info.paragraph}</p>
-            <ul className="space-y-4">
-              {d.info.features.map(({ title, desc, icon }, i) => {
-                const Icon = iconMap[icon] || FaGrad;
-                return (
-                  <li key={i} className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-md flex-shrink-0">
-                      <Icon className="text-xl text-indigo-600" />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-gray-900 text-sm sm:text-base">{title}</p>
-                      <p className="text-xs sm:text-sm text-gray-600 mt-0.5">{desc}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-            <button onClick={() => navigate("/services")} className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-lg shadow-md transition text-sm">
-              {d.info.btn}
-            </button>
-          </div>
+    <section className="section-pad bg-white">
+      <div className="page-container">
+        <div className="max-w-3xl">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-600">Learning Journey</p>
+          <h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">Your Journey from Learning to Career Readiness</h2>
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ================= STATS ================= */
-function StatsSection() {
-  const d = useD();
-  return (
-    <section className="py-12 sm:py-16 lg:py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center">
-          {d.stats.map(({ icon, value, label }, i) => {
-            const Icon = iconMap[icon] || FaUsers;
-            return (
-              <div key={i} className="flex flex-col items-center">
-                <div className="w-12 h-12 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-600 mb-3 text-xl"><Icon /></div>
-                <p className="text-2xl sm:text-3xl font-bold text-gray-900">{value}</p>
-                <p className="text-xs sm:text-sm text-gray-500 uppercase tracking-wide mt-1">{label}</p>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ================= TESTIMONIALS ================= */
-function TestimonialsSection() {
-  const d = useD();
-  return (
-    <section className="bg-[#f5f6fa] border-t-2 border-[#E0E2E6FF] py-12 sm:py-16 lg:py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900">{d.testimonials.heading}</h2>
-          <p className="text-sm sm:text-base text-gray-600 mt-3 leading-relaxed">{d.testimonials.subheading}</p>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {d.testimonials.items.map((item, i) => (
-            <div key={i} className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm hover:shadow-md transition">
-              <div className="flex text-indigo-600 mb-3 text-lg">{"★★★★★"}</div>
-              <p className="text-gray-600 text-sm leading-relaxed mb-5">"{item.text}"</p>
-              <div className="flex items-center gap-3">
-                <img src={item.img} alt={item.name} className="w-10 h-10 rounded-full object-cover" />
-                <div>
-                  <p className="text-sm font-semibold text-gray-900">{item.name}</p>
-                  <p className="text-xs text-gray-500">{item.role}</p>
-                </div>
-              </div>
-            </div>
+        <div className="mt-10 grid gap-4 md:grid-cols-3 lg:grid-cols-6">
+          {learningSteps.map(([title, text], index) => (
+            <article key={title} className="relative rounded-2xl border border-slate-200 p-5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">{index + 1}</span>
+              <h3 className="mt-4 text-sm font-bold text-slate-900">{title}</h3>
+              <p className="mt-2 text-xs leading-5 text-slate-600">{text}</p>
+            </article>
           ))}
         </div>
       </div>
@@ -251,125 +334,145 @@ function TestimonialsSection() {
   );
 }
 
-/* ================= SUCCESS STORIES ================= */
-function SuccessStoriesSection() {
-  const d = useD();
+function ProjectsSection() {
   const navigate = useNavigate();
+  const projects = [
+    [FaLaptopCode, "E-commerce Applications"],
+    [FaBriefcase, "Full Stack Business Applications"],
+    [FaProjectDiagram, "AI-Powered Applications"],
+    [FaNetworkWired, "REST API Development"],
+    [FaBug, "Automation Testing Frameworks"],
+    [FaDatabase, "Data Engineering Pipelines"],
+  ];
   return (
-    <section className="bg-white border-t-2 border-[#E0E2E6FF] py-12 sm:py-16 lg:py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-10 sm:mb-12">
+    <section className="section-pad bg-indigo-950 text-white">
+      <div className="page-container">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900">{d.successStories.heading}</h2>
-            <p className="text-sm sm:text-base text-gray-600 mt-2 max-w-xl leading-relaxed">{d.successStories.subheading}</p>
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-300">Practical Projects</p>
+            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Learn by Building Real-World Applications</h2>
+            <p className="mt-4 max-w-xl leading-7 text-slate-300">Move beyond theoretical learning with practical assignments, coding challenges, and industry-oriented projects.</p>
+            <button onClick={() => navigate("/courses")} className="mt-7 rounded-lg bg-orange-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-800">Explore Practical Training</button>
           </div>
-          <button onClick={() => navigate("/portfolio")} className="border border-gray-300 px-5 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100 transition whitespace-nowrap flex-shrink-0">
-            {d.successStories.viewBtn}
-          </button>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-          {d.successStories.items.map((item, i) => (
-            <div key={i} className="relative rounded-2xl overflow-hidden group h-56 sm:h-72 lg:h-80 shadow-md hover:shadow-lg transition">
-              <img src={item.img} alt={item.title} className="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 text-white space-y-2">
-                <span className="inline-block text-xs bg-indigo-600 px-3 py-1 rounded-full font-medium">{item.tag}</span>
-                <h3 className="text-lg sm:text-xl font-semibold leading-snug">{item.title}</h3>
-                <p className="text-sm text-gray-200 leading-relaxed">{item.desc}</p>
-              </div>
-            </div>
-          ))}
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {projects.map(([Icon, title]) => (
+              <article key={title} className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                <Icon className="text-2xl text-indigo-300" />
+                <h3 className="mt-4 text-sm font-bold">{title}</h3>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-/* ================= CTA FORM ================= */
-function CTASection() {
-  const d = useD();
+function WorkSupportSection() {
+  const navigate = useNavigate();
+  const courses = workSupportCourses.map((slug) => courseHubData.courses.find((course) => course.slug === slug)).filter(Boolean);
+  const offers = [
+    "One-to-one technical mentoring",
+    "Code review and debugging",
+    "Application architecture guidance",
+    "API integration guidance",
+    "Automation framework assistance",
+    "Technical concept explanations",
+    "Problem-solving sessions",
+    "Flexible support timings",
+  ];
   return (
-    <section className="bg-[#f3f4fb] py-12 sm:py-16 lg:py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          <div className="space-y-5 text-center lg:text-left order-2 lg:order-1">
-            <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-gray-900 leading-tight">
-              {d.cta.heading}
-              <span className="block text-indigo-600">{d.cta.headingHighlight}</span>
-            </h2>
-            <p className="text-sm sm:text-base text-gray-600 max-w-lg mx-auto lg:mx-0 leading-relaxed">{d.cta.paragraph}</p>
-            <ul className="space-y-2.5 text-sm text-gray-700">
-              {d.cta.bullets.map((item, i) => (
-                <li key={i} className="flex items-start gap-2 justify-center lg:justify-start">
-                  <span className="mt-0.5 text-indigo-600 flex-shrink-0">✔</span>
-                  <span>{item}</span>
-                </li>
+    <section id="work-support" className="section-pad bg-slate-50">
+      <div className="page-container">
+        <div className="max-w-3xl">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-600">Work &amp; Job Support</p>
+          <h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">Facing Technical Challenges at Work?</h2>
+          <p className="mt-3 text-slate-600">Get personalized technical mentoring to improve your understanding, troubleshoot development challenges, and strengthen your professional skills.</p>
+        </div>
+        <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1fr]">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6">
+            <h3 className="font-bold text-slate-900">Support Services</h3>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              {offers.map((offer) => (
+                <li key={offer} className="flex items-start gap-2 text-sm text-slate-600"><FaCheck className="mt-1 shrink-0 text-indigo-600" />{offer}</li>
               ))}
             </ul>
           </div>
-          <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 order-1 lg:order-2">
-            <h3 className="text-lg sm:text-xl font-semibold text-gray-900">{d.cta.formTitle}</h3>
-            <p className="text-gray-500 text-xs sm:text-sm mt-1.5 mb-5">{d.cta.formSubtitle}</p>
-            <form className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="text-xs font-medium text-gray-600">FULL NAME</label>
-                  <input type="text" placeholder="John Doe" className="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900 focus:ring-2 focus:ring-indigo-500 outline-none transition" />
-                </div>
-                <div>
-                  <label className="text-xs font-medium text-gray-600">WORK EMAIL</label>
-                  <input type="email" placeholder="john@company.com" className="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900 focus:ring-2 focus:ring-indigo-500 outline-none transition" />
-                </div>
-              </div>
-              <div>
-                <label className="text-xs font-medium text-gray-600">INTERESTED IN</label>
-                <select className="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900 bg-white focus:ring-2 focus:ring-indigo-500 outline-none transition">
-                  <option value="">Select course</option>
-                  {d.cta.courseOptions.map((opt, i) => <option key={i}>{opt}</option>)}
-                </select>
-              </div>
-              <div>
-                <label className="text-xs font-medium text-gray-600">MESSAGE (OPTIONAL)</label>
-                <textarea placeholder="How can we help you?" rows={3} className="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900 focus:ring-2 focus:ring-indigo-500 outline-none transition resize-none" />
-              </div>
-              <button type="submit" className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 rounded-lg transition text-sm">
-                {d.cta.submitBtn}
-              </button>
-              <p className="text-xs text-gray-400 text-center">{d.cta.privacyNote}</p>
-            </form>
+          <div className="rounded-2xl border border-indigo-100 bg-indigo-50 p-6">
+            <h3 className="font-bold text-slate-900">Supported Technologies</h3>
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              {courses.map((course) => (
+                <button key={course.slug} onClick={() => navigate(`/courses/${course.slug}`)} className="rounded-xl bg-white px-3 py-4 text-left text-sm font-bold text-slate-800 shadow-sm hover:text-indigo-700">
+                  {course.title.replace(" Developer Course Training", "").replace(" Course Training", "")}
+                </button>
+              ))}
+            </div>
+            <p className="mt-4 text-xs leading-5 text-slate-600">Authorized technical mentoring and guidance only. Please protect employer confidentiality and do not share proprietary code, credentials, or unauthorized access details.</p>
           </div>
+        </div>
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <button onClick={() => navigate("/contact")} className="rounded-lg bg-orange-700 px-6 py-3 text-sm font-bold text-white hover:bg-orange-800">Get Work Support</button>
+          <button onClick={() => navigate("/contact")} className="rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 hover:border-indigo-300 hover:text-indigo-700">Consult an Expert</button>
         </div>
       </div>
     </section>
   );
 }
 
-/* ================= BLOG ================= */
-function BlogSection() {
-  const d = useD();
+function CareerSection() {
   const navigate = useNavigate();
+  const services = [
+    [FaComments, "Interview Preparation", "Mock interviews, technical discussions, scenario-based questions, and personalized feedback."],
+    [FaFileAlt, "Professional Resume Writing", "ATS-friendly resume writing and editing based on genuine skills, experience, projects, and achievements."],
+    [FaSearch, "Naukri Profile Optimization", "Improve your profile with relevant technical keywords, skills, headlines, and summaries."],
+    [FaLinkedin, "LinkedIn Profile Optimization", "Strengthen your professional presence with an effective headline, summary, skills, and experience."],
+  ];
   return (
-    <section className="py-12 sm:py-16 lg:py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-10 sm:mb-12">
-          <div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900">{d.blog.heading}</h2>
-            <p className="text-sm sm:text-base text-gray-600 mt-2 max-w-xl leading-relaxed">{d.blog.subheading}</p>
-          </div>
-          <button onClick={() => navigate("/blogs")} className="border border-gray-300 px-5 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100 transition whitespace-nowrap flex-shrink-0">
-            {d.blog.viewBtn}
-          </button>
+    <section id="career-assistance" className="section-pad bg-white">
+      <div className="page-container">
+        <div className="max-w-3xl">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-600">Career Assistance</p>
+          <h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">Build Your Skills. Strengthen Your Career.</h2>
+          <p className="mt-3 text-slate-600">Get personalized guidance to prepare for interviews and present your professional skills confidently.</p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {d.blog.items.map((item, i) => (
-            <div key={i} className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition">
-              <img src={item.img} alt={item.title} className="w-full h-44 sm:h-48 object-cover" />
-              <div className="p-5 space-y-2">
-                <p className="text-xs text-indigo-600 font-semibold">{item.date}</p>
-                <h3 className="text-base sm:text-lg font-semibold text-gray-900 leading-snug">{item.title}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
+        <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {services.map(([Icon, title, text]) => (
+            <article key={title} className="rounded-2xl border border-slate-200 p-6">
+              <Icon className="text-2xl text-indigo-600" />
+              <h3 className="mt-4 font-bold text-slate-900">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+            </article>
+          ))}
+        </div>
+        <button onClick={() => navigate("/contact")} className="mt-8 rounded-lg bg-orange-700 px-6 py-3 text-sm font-bold text-white hover:bg-orange-800">Explore Career Assistance</button>
+      </div>
+    </section>
+  );
+}
+
+function UpcomingBatchesSection() {
+  const navigate = useNavigate();
+  const featured = courseHubData.courses.filter((course) =>
+    ["mern-full-stack-course-training", "python-full-stack-ai-course-training", "playwright-automation-testing-course-training", "aws-cloud-computing-course-training"].includes(course.slug)
+  );
+  return (
+    <section className="section-pad bg-slate-50">
+      <div className="page-container">
+        <div>
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-600">Training Batches</p>
+          <h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">Find Your Next Training Batch</h2>
+        </div>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          {featured.map((course) => (
+            <article key={course.slug} className="rounded-2xl border border-slate-200 bg-white p-6">
+              <h3 className="font-bold text-slate-900">{course.title}</h3>
+              <p className="mt-3 text-sm text-slate-600">Start date: Confirm with a course adviser</p>
+              <p className="mt-1 text-sm text-slate-600">Timing &amp; mode: Available weekday/weekend options, online or classroom</p>
+              <div className="mt-5 flex gap-3">
+                <button onClick={() => navigate(`/courses/${course.slug}`)} className="rounded-lg bg-orange-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-orange-800">Enroll</button>
+                <button onClick={() => navigate("/contact")} className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-700">Book Demo</button>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
@@ -377,28 +480,194 @@ function BlogSection() {
   );
 }
 
-/* ================= EXPORT ================= */
-export default function Home() {
-  const d = usePageData("homeData", staticD);
-  usePageMeta(d.seo || {});
-  useSchema([
-    { "@context": "https://schema.org", "@type": "ItemList", "name": d.courses.heading, "itemListElement": d.courses.items.map((c, i) => ({ "@type": "ListItem", "position": i + 1, "name": c.title, "url": `https://trivoxatechnologies.in/courses/${toSlug(c.title)}` })) },
-    { "@context": "https://schema.org", "@type": "ItemList", "name": d.testimonials.heading, "itemListElement": d.testimonials.items.map((t, i) => ({ "@type": "ListItem", "position": i + 1, "item": { "@type": "Review", "reviewBody": t.text, "author": { "@type": "Person", "name": t.name }, "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" } } })) },
-  ]);
+function TestimonialsSection() {
+  const sliderRef = useRef(null);
+  const navigate = useNavigate();
+  const scroll = (direction) => sliderRef.current?.scrollBy({ left: direction * 360, behavior: "smooth" });
+  const reviews = [
+    ["Kushal Reddy", "Digital Marketing Certification Training", "Digital marketing training was practical and engaging, with topics including SEO, ads, analytics, email marketing, and ORM covered through assignments and real tasks."],
+    ["Mahesh Kudugal", "Python Full Stack Training", "The Python Full Stack training was informative, with instructors sharing practical insights and real-world examples that strengthened my understanding."],
+    ["Raviranjan", "Java Full Stack Training", "I joined the Java Full Stack course with little coding knowledge and gained practical confidence while building my own projects."],
+  ];
   return (
-    <D.Provider value={d}>
-      <div>
-        <HeroSection />
-        <TrustedSection />
-        <CoursesSection />
-        <InfoSection />
-        <StatsSection />
-        <TestimonialsSection />
-        <SuccessStoriesSection />
-        <CTASection />
-        <BlogSection />
-        <Footer />
+    <section className="section-pad bg-white">
+      <div className="page-container">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-600">Learner Stories</p>
+            <h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">What Our Learners Say</h2>
+          </div>
+          <div className="hidden gap-2 sm:flex">
+            <button aria-label="Previous testimonial" onClick={() => scroll(-1)} className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300"><FaArrowLeft /></button>
+            <button aria-label="Next testimonial" onClick={() => scroll(1)} className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300"><FaArrowRight /></button>
+          </div>
+        </div>
+        <div ref={sliderRef} className="mt-8 flex snap-x gap-5 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {reviews.map(([name, role, text]) => (
+            <article key={name} className="w-[88%] shrink-0 snap-start rounded-2xl border border-slate-200 p-6 sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]">
+              <p className="text-sm leading-7 text-slate-600">"{text}"</p>
+              <div className="mt-6 flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-indigo-100 font-bold text-indigo-700">{name.split(" ").map((part) => part[0]).join("")}</div>
+                <div><p className="text-sm font-bold text-slate-900">{name}</p><p className="text-xs text-slate-500">{role}</p></div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <button onClick={() => navigate("/contact")} className="mt-5 text-sm font-bold text-indigo-600">Share Your Learning Experience</button>
       </div>
-    </D.Provider>
+    </section>
+  );
+}
+
+function DemoSection() {
+  const [form, setForm] = useState({ name: "", phone: "", email: "", interest: "", mode: "", message: "" });
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState("");
+  const validate = () => {
+    const next = {};
+    if (form.name.trim().length < 2) next.name = "Enter your full name";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = "Enter a valid email address";
+    if (form.phone.replace(/\D/g, "").length < 10) next.phone = "Enter a valid mobile number";
+    if (!form.interest) next.interest = "Select a course or service";
+    if (!form.mode) next.mode = "Select a learning mode";
+    return next;
+  };
+  const update = (event) => {
+    const { name, value } = event.target;
+    setForm((current) => ({ ...current, [name]: value }));
+    setErrors((current) => ({ ...current, [name]: "" }));
+  };
+  const submit = async (event) => {
+    event.preventDefault();
+    const next = validate();
+    if (Object.keys(next).length) { setErrors(next); return; }
+    setStatus("loading");
+    try {
+      await api.submitContact({
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        interest: form.interest,
+        message: `Free demo request. Preferred mode: ${form.mode}.${form.message ? ` ${form.message}` : ""}`,
+      });
+      setStatus("success");
+      setForm({ name: "", phone: "", email: "", interest: "", mode: "", message: "" });
+    } catch (error) {
+      setStatus(error?.message || "Submission failed. Please try again.");
+    }
+  };
+  const inputClass = (name) => `mt-1 w-full rounded-lg border px-3 py-2.5 text-sm outline-none transition ${errors[name] ? "border-red-400" : "border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"}`;
+  return (
+    <section id="free-demo" className="section-pad bg-indigo-950">
+      <div className="page-container">
+        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+          <div className="text-white">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-300">Free Demo</p>
+            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Not Sure Which Course to Choose?</h2>
+            <p className="mt-4 max-w-lg leading-7 text-indigo-100">Book a free demo and discuss your learning goals, available courses, and a personalized career roadmap with our team.</p>
+          </div>
+          <form onSubmit={submit} noValidate className="rounded-2xl bg-white p-5 shadow-2xl sm:p-7">
+            {status === "success" && <div className="mb-4 flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-700"><FaCheckCircle />Your demo request was submitted successfully.</div>}
+            {status && status !== "loading" && status !== "success" && <div className="mb-4 flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"><FaExclamationCircle />{status}</div>}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="text-sm font-semibold text-slate-700">Full Name
+                <input name="name" value={form.name} onChange={update} className={inputClass("name")} placeholder="Your name" />
+                {errors.name && <span className="mt-1 block text-xs text-red-500">{errors.name}</span>}
+              </label>
+              <label className="text-sm font-semibold text-slate-700">Mobile Number
+                <input name="phone" value={form.phone} onChange={update} className={inputClass("phone")} placeholder="+91 XXXXX XXXXX" />
+                {errors.phone && <span className="mt-1 block text-xs text-red-500">{errors.phone}</span>}
+              </label>
+              <label className="text-sm font-semibold text-slate-700">Email Address
+                <input name="email" type="email" value={form.email} onChange={update} className={inputClass("email")} placeholder="you@example.com" />
+                {errors.email && <span className="mt-1 block text-xs text-red-500">{errors.email}</span>}
+              </label>
+              <label className="text-sm font-semibold text-slate-700">Interested Course or Service
+                <select name="interest" value={form.interest} onChange={update} className={inputClass("interest")}>
+                  <option value="">Select an option</option>
+                  {courseHubData.courses.map((course) => <option key={course.slug} value={course.title}>{course.title}</option>)}
+                  <option value="Work Support">Work Support</option>
+                  <option value="Career Assistance">Career Assistance</option>
+                </select>
+                {errors.interest && <span className="mt-1 block text-xs text-red-500">{errors.interest}</span>}
+              </label>
+              <label className="text-sm font-semibold text-slate-700 sm:col-span-2">Preferred Learning Mode
+                <select name="mode" value={form.mode} onChange={update} className={inputClass("mode")}>
+                  <option value="">Select mode</option><option>Online</option><option>Classroom</option><option>Hybrid</option>
+                </select>
+                {errors.mode && <span className="mt-1 block text-xs text-red-500">{errors.mode}</span>}
+              </label>
+              <label className="text-sm font-semibold text-slate-700 sm:col-span-2">Message
+                <textarea name="message" value={form.message} onChange={update} rows="3" className={inputClass("message")} placeholder="Tell us about your goals" />
+              </label>
+            </div>
+            <button type="submit" disabled={status === "loading"} className="mt-5 w-full rounded-lg bg-orange-700 py-3 text-sm font-bold text-white hover:bg-orange-800 disabled:opacity-60">
+              {status === "loading" ? "Submitting..." : "Book My Free Demo"}
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FAQSection() {
+  return (
+    <section className="section-pad bg-white">
+      <div className="page-container">
+        <div className="mx-auto max-w-3xl">
+          <div className="text-center">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-600">FAQs</p>
+            <h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">Frequently Asked Questions</h2>
+          </div>
+          <div className="mt-8 space-y-3">
+            {faqs.map(([question, answer]) => (
+              <details key={question} className="group rounded-xl border border-slate-200 bg-white px-5 py-4 open:border-indigo-200">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-slate-900">
+                  {question}
+                  <FaChevronDown className="shrink-0 text-slate-400 transition group-open:rotate-180" />
+                </summary>
+                <p className="mt-3 text-sm leading-6 text-slate-600">{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function Home() {
+  usePageMeta({
+    title: "IT Courses and Career Training - Trivoxa Technologies",
+    description: "Professional IT course training, practical projects, work support, and career development.",
+    keywords: "IT training, full stack courses, cloud courses, career assistance",
+  });
+  useSchema([
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      name: "Trivoxa Technologies",
+      url: "https://trivoxatechnologies.in/",
+      description: "Professional IT training, practical learning, technical mentoring, and career development.",
+    },
+  ]);
+
+  return (
+    <main>
+      <HeroSection />
+      <TrustedTechnologySection />
+      <FeaturedCoursesSection />
+      <WhyChooseSection />
+      <LearningJourneySection />
+      <ProjectsSection />
+      <WorkSupportSection />
+      <CareerSection />
+      <UpcomingBatchesSection />
+      <TestimonialsSection />
+      <DemoSection />
+      <FAQSection />
+      <Footer />
+    </main>
   );
 }

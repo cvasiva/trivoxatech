@@ -115,7 +115,7 @@ const ContactForm = () => {
         </div>
 
         <button type="submit" disabled={loading}
-          className="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+          className="w-full bg-orange-700 text-white py-2 rounded-lg hover:bg-orange-800 transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
           {loading ? 'Sending...' : <><FaPaperPlane className="text-sm" /> Send Message</>}
         </button>
 

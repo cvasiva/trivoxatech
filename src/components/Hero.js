@@ -27,7 +27,7 @@ const Hero = (props) => {
   const secondaryVal = data?.secondaryText ?? secondaryText;
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-r from-indigo-50 via-white to-purple-50 py-8 sm:py-12 md:py-16 lg:py-20 2xl:py-28">
+    <section className="relative overflow-hidden bg-gradient-to-r from-orange-50 via-white to-indigo-50 py-8 sm:py-12 md:py-16 lg:py-20 2xl:py-28">
       <div className="max-w-7xl 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 2xl:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-10 lg:gap-12 items-center">
           <div>
@@ -36,7 +36,7 @@ const Hero = (props) => {
             </div>
 
             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl 2xl:text-6xl font-extrabold text-gray-900 leading-tight mb-4 sm:mb-5 md:mb-6">
-              <RenderContent data={titleVal} className="inline" /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600"><RenderContent data={highlightVal} className="inline" /></span>
+              <RenderContent data={titleVal} className="inline" /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-700 to-orange-600"><RenderContent data={highlightVal} className="inline" /></span>
             </h1>
 
             <RenderContent data={subtitleVal} className="text-xs sm:text-sm md:text-base lg:text-lg text-gray-700 mb-6 sm:mb-7 md:mb-8 max-w-2xl leading-relaxed" />
@@ -44,14 +44,14 @@ const Hero = (props) => {
             <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
               <button
                 onClick={onPrimaryClick || (() => navigate("/courses"))}
-                className="w-full sm:w-auto inline-flex items-center justify-center px-4 sm:px-6 py-2.5 md:py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-sm md:text-base rounded-lg shadow-lg hover:opacity-95 transition font-medium"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-4 sm:px-6 py-2.5 md:py-3 bg-gradient-to-r from-orange-700 to-orange-800 text-white text-sm md:text-base rounded-lg shadow-lg hover:opacity-95 transition font-medium"
               >
                 <RenderContent data={primaryVal} />
               </button>
 
               <button
                 onClick={onSecondaryClick || (() => navigate("/contact"))}
-                className="w-full sm:w-auto inline-flex items-center justify-center px-4 sm:px-6 py-2.5 md:py-3 border border-gray-200 text-gray-700 text-sm md:text-base rounded-lg hover:bg-gray-50 transition font-medium"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-4 sm:px-6 py-2.5 md:py-3 border border-indigo-600 bg-white text-indigo-700 text-sm md:text-base rounded-lg hover:bg-indigo-50 transition font-medium"
               >
                 <RenderContent data={secondaryVal} />
               </button>
