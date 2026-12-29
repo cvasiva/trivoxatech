@@ -260,7 +260,7 @@ export default function PortfolioPage() {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "name": "Trivoxa Portfolio & Case Studies",
-      "url": "https://trivoxatechnologies.in/portfolio",
+      "url": "https://www.trivoxatechnologies.in/portfolio",
       "description": d.hero.paragraph
     },
     {
@@ -284,8 +284,8 @@ export default function PortfolioPage() {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://trivoxatechnologies.in" },
-        { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://trivoxatechnologies.in/portfolio" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.trivoxatechnologies.in" },
+        { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://www.trivoxatechnologies.in/portfolio" }
       ]
     }
   ]);

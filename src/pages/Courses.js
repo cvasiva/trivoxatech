@@ -16,7 +16,7 @@ function Hero({ d }) {
     <section className="bg-indigo-50 text-center py-8 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-8">
       <p className="text-xs sm:text-sm text-gray-500 mb-2 sm:mb-3">Home › Courses Hub</p>
       <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight">
-        {d.hero.heading} <span className="text-indigo-600">{d.hero.highlight}</span>
+        {d.seo?.h1 || "Professional IT Training Courses in Bangalore"}
       </h1>
       <p className="text-gray-600 mt-3 sm:mt-4 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
         {d.hero.paragraph}
@@ -127,14 +127,14 @@ export default function CoursesPage() {
     keywords: "IT courses in Bangalore, software training courses, professional IT training, MERN stack course, MEAN stack course, Python full stack course, Java full stack course, Angular course, React JS course, UI UX design course, Playwright automation testing, AWS cloud training, DevOps training, ServiceNow training, Generative AI course, Agentic AI course, Snowflake training, Databricks training, digital marketing course, online IT training, classroom IT training, Trivoxa Technologies",
     ogTitle: "IT Training Courses in Bangalore | Trivoxa Technologies",
     ogDescription: "Explore industry-relevant IT courses with expert-led training, practical projects and career guidance.",
-    canonical: "https://trivoxatechnologies.in/courses",
+    canonical: "https://www.trivoxatechnologies.in/courses",
   });
   useSchema([
     {
       "@context": "https://schema.org",
       "@type": "EducationalOrganization",
       "name": "Trivoxa Technologies",
-      "url": "https://trivoxatechnologies.in",
+      "url": "https://www.trivoxatechnologies.in",
       "description": d.hero.paragraph,
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -146,7 +146,7 @@ export default function CoursesPage() {
             "name": c.title,
             "description": c.desc,
             "provider": { "@type": "Organization", "name": "Trivoxa Technologies" },
-            "url": `https://trivoxatechnologies.in/courses/${c.slug || toCourseSlug(c.title)}`
+            "url": `https://www.trivoxatechnologies.in/courses/${c.slug || toCourseSlug(c.title)}`
           }
         }))
       }
@@ -155,20 +155,20 @@ export default function CoursesPage() {
       "@context": "https://schema.org",
       "@type": "ItemList",
       "name": d.hero.heading,
-      "url": "https://trivoxatechnologies.in/courses",
+      "url": "https://www.trivoxatechnologies.in/courses",
       "itemListElement": allCourses.map((c, i) => ({
         "@type": "ListItem",
         "position": i + 1,
         "name": c.title,
-        "url": `https://trivoxatechnologies.in/courses/${c.slug || toCourseSlug(c.title)}`
+        "url": `https://www.trivoxatechnologies.in/courses/${c.slug || toCourseSlug(c.title)}`
       }))
     },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://trivoxatechnologies.in" },
-        { "@type": "ListItem", "position": 2, "name": "Courses", "item": "https://trivoxatechnologies.in/courses" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.trivoxatechnologies.in" },
+        { "@type": "ListItem", "position": 2, "name": "Courses", "item": "https://www.trivoxatechnologies.in/courses" }
       ]
     },
   ]);

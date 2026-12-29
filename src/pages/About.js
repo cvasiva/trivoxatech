@@ -75,7 +75,6 @@ const whyTrivoxa = [
 ];
 
 function PageHero() {
-  const navigate = useNavigate();
   return (
     <section className="bg-gradient-to-br from-orange-50 via-white to-indigo-50 py-14 sm:py-20">
       <div className="page-container grid items-center gap-10 lg:grid-cols-[1fr_0.9fr]">
@@ -90,12 +89,12 @@ function PageHero() {
             We help students, fresh graduates and working professionals develop industry-relevant technical skills through practical training, mentorship and personalized career guidance.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <button onClick={() => navigate("/courses")} className="rounded-lg bg-orange-700 px-6 py-3 text-sm font-bold text-white hover:bg-orange-800">
+            <Link to="/courses" className="rounded-lg bg-orange-700 px-6 py-3 text-sm font-bold text-white hover:bg-orange-800">
               Explore Courses
-            </button>
-            <button onClick={() => navigate("/contact")} className="rounded-lg border border-indigo-600 bg-white px-6 py-3 text-sm font-bold text-indigo-700 hover:bg-indigo-50">
+            </Link>
+            <Link to="/contact" className="rounded-lg border border-indigo-600 bg-white px-6 py-3 text-sm font-bold text-indigo-700 hover:bg-indigo-50">
               Book Free Career Consultation
-            </button>
+            </Link>
           </div>
         </div>
         <figure className="overflow-hidden rounded-3xl border border-white shadow-xl">
@@ -375,14 +374,14 @@ export default function AboutPage() {
       "@context": "https://schema.org",
       "@type": "AboutPage",
       name: "About Trivoxa Technologies",
-      url: "https://trivoxatechnologies.in/about",
+      url: "https://www.trivoxatechnologies.in/about",
       description: "Professional IT training, practical learning and career development services.",
     },
     {
       "@context": "https://schema.org",
       "@type": "EducationalOrganization",
       name: "Trivoxa Technologies",
-      url: "https://trivoxatechnologies.in/",
+      url: "https://www.trivoxatechnologies.in/",
       description: "IT training, practical projects, technical mentoring and career assistance.",
     },
   ]);

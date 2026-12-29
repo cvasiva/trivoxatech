@@ -572,7 +572,7 @@ export default function CoursePage() {
     ogTitle: courseSeo?.title || d.seo?.ogTitle,
     ogDescription: courseSeo?.description || d.seo?.ogDescription,
     ogImage: course?.img || d.seo?.ogImage || "",
-    canonical: course ? `https://trivoxatechnologies.in/courses/${course.slug}` : d.seo?.canonical,
+    canonical: course ? `https://www.trivoxatechnologies.in/courses/${course.slug}` : d.seo?.canonical,
   });
 
   useSchema(course ? [
@@ -581,17 +581,17 @@ export default function CoursePage() {
       "@type": "Course",
       name: course.title,
       description: course.longDesc || course.desc,
-      url: `https://trivoxatechnologies.in/courses/${course.slug}`,
+      url: `https://www.trivoxatechnologies.in/courses/${course.slug}`,
       image: course.img,
-      provider: { "@type": "Organization", name: "Trivoxa Technologies", url: "https://trivoxatechnologies.in" },
+      provider: { "@type": "Organization", name: "Trivoxa Technologies", url: "https://www.trivoxatechnologies.in" },
     },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://trivoxatechnologies.in" },
-        { "@type": "ListItem", position: 2, name: "Courses", item: "https://trivoxatechnologies.in/courses" },
-        { "@type": "ListItem", position: 3, name: course.title, item: `https://trivoxatechnologies.in/courses/${course.slug}` },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.trivoxatechnologies.in" },
+        { "@type": "ListItem", position: 2, name: "Courses", item: "https://www.trivoxatechnologies.in/courses" },
+        { "@type": "ListItem", position: 3, name: course.title, item: `https://www.trivoxatechnologies.in/courses/${course.slug}` },
       ],
     },
   ] : []);

@@ -46,7 +46,7 @@ function injectMeta(html, seo) {
   const keywords      = seo.keywords      || "";
   const ogTitle       = seo.ogTitle       || title;
   const ogDescription = seo.ogDescription || description;
-  const ogImage       = seo.ogImage       || "https://trivoxatechnologies.in/trivoxalogo.png";
+  const ogImage       = seo.ogImage       || "https://www.trivoxatechnologies.in/trivoxalogo.png";
   const canonical     = seo.canonical     || "";
 
   html = html.replace(/(<title[^>]*>)[^<]*(<\/title>)/, `$1${esc(title)}$2`);
@@ -123,7 +123,7 @@ function writeRouteHtml(route, baseHtml) {
 function writeSitemap(routes) {
   const urls = routes.map((route) => {
     const isHome = route === "/";
-    return `  <url>\n    <loc>https://trivoxatechnologies.in${route === "/" ? "/" : route}</loc>\n    <changefreq>${isHome ? "weekly" : "monthly"}</changefreq>\n    <priority>${isHome ? "1.0" : "0.7"}</priority>\n  </url>`;
+    return `  <url>\n    <loc>https://www.trivoxatechnologies.in${route === "/" ? "/" : route}</loc>\n    <changefreq>${isHome ? "weekly" : "monthly"}</changefreq>\n    <priority>${isHome ? "1.0" : "0.7"}</priority>\n  </url>`;
   }).join("\n");
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
   fs.writeFileSync(path.join(BUILD_DIR, "sitemap.xml"), sitemap, "utf8");
@@ -177,7 +177,7 @@ for (const route of dynamicRoutes) {
     ogTitle: blog.seo?.ogTitle || blog.title,
     ogDescription: blog.seo?.ogDescription || blog.desc || "",
     ogImage: blog.seo?.ogImage || blog.img || "",
-    canonical: blog.seo?.canonical || `https://trivoxatechnologies.in${route}`,
+    canonical: blog.seo?.canonical || `https://www.trivoxatechnologies.in${route}`,
   };
   const seo = courseSeo ? {
     title: courseSeo.title,
@@ -185,8 +185,8 @@ for (const route of dynamicRoutes) {
     keywords: courseSeo.keywords,
     ogTitle: courseSeo.title,
     ogDescription: courseSeo.description,
-    ogImage: "https://trivoxatechnologies.in/trivoxalogo.png",
-    canonical: `https://trivoxatechnologies.in${route}`,
+    ogImage: "https://www.trivoxatechnologies.in/trivoxalogo.png",
+    canonical: `https://www.trivoxatechnologies.in${route}`,
   } : blogSeo;
   const html = seo ? injectMeta(baseHtml, seo) : baseHtml;
   writeRouteHtml(route, html);

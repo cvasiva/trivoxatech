@@ -552,7 +552,7 @@ export default function ContactPage() {
       "@context": "https://schema.org",
       "@type": "EducationalOrganization",
       "name": "Trivoxa Technologies",
-      "url": "https://trivoxatechnologies.in",
+      "url": "https://www.trivoxatechnologies.in",
       "description": d.hero.paragraph,
       "address": {
         "@type": "PostalAddress",
@@ -572,15 +572,15 @@ export default function ContactPage() {
       "@context": "https://schema.org",
       "@type": "ContactPage",
       "name": "Contact Trivoxa Technologies",
-      "url": "https://trivoxatechnologies.in/contact",
+      "url": "https://www.trivoxatechnologies.in/contact",
       "description": d.hero.paragraph
     },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://trivoxatechnologies.in" },
-        { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://trivoxatechnologies.in/contact" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.trivoxatechnologies.in" },
+        { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://www.trivoxatechnologies.in/contact" }
       ]
     }
   ]);

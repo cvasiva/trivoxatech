@@ -373,6 +373,78 @@ function ProjectsSection() {
   );
 }
 
+function WorkSupportSection() {
+  const navigate = useNavigate();
+  const courses = workSupportCourses
+    .map((slug) => courseHubData.courses.find((course) => course.slug === slug))
+    .filter(Boolean);
+  const offers = [
+    "One-to-one technical mentoring",
+    "Code review and debugging",
+    "Application architecture guidance",
+    "API integration guidance",
+    "Automation framework assistance",
+    "Technical concept explanations",
+    "Problem-solving sessions",
+    "Flexible support timings",
+  ];
+
+  return (
+    <section id="work-support" className="section-pad bg-slate-50">
+      <div className="page-container">
+        <div className="max-w-3xl">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-600">Technical Work Support</p>
+          <h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">Professional Technical Mentoring in Bangalore</h2>
+          <p className="mt-3 text-slate-600">
+            Improve your technical skills with personalized mentoring and expert guidance.
+            Get help with software development, debugging, API integration, automation testing,
+            application architecture, cloud technologies and technical problem-solving.
+          </p>
+        </div>
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6">
+            <h3 className="font-bold text-slate-900">Mentoring Services</h3>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              {offers.map((offer) => (
+                <li key={offer} className="flex items-start gap-2 text-sm text-slate-600">
+                  <FaCheck className="mt-1 shrink-0 text-indigo-600" />
+                  {offer}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-2xl border border-indigo-100 bg-indigo-50 p-6">
+            <h3 className="font-bold text-slate-900">Supported Technologies</h3>
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              {courses.map((course) => (
+                <button
+                  key={course.slug}
+                  type="button"
+                  onClick={() => navigate(`/courses/${course.slug}`)}
+                  className="rounded-xl bg-white px-3 py-4 text-left text-sm font-bold text-slate-800 shadow-sm hover:text-indigo-700"
+                >
+                  {course.title.replace(" Developer Course Training", "").replace(" Course Training", "")}
+                </button>
+              ))}
+            </div>
+            <p className="mt-4 text-xs leading-5 text-slate-600">
+              Authorized technical mentoring and guidance only. Please protect employer confidentiality and do not share proprietary code, credentials, or unauthorized access details.
+            </p>
+          </div>
+        </div>
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <button onClick={() => navigate("/contact")} className="rounded-lg bg-orange-700 px-6 py-3 text-sm font-bold text-white hover:bg-orange-800">
+            Request Technical Mentoring
+          </button>
+          <button onClick={() => navigate("/contact")} className="rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 hover:border-indigo-300 hover:text-indigo-700">
+            Consult an Expert
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function CareerSection() {
   const navigate = useNavigate();
   const services = [
@@ -642,6 +714,7 @@ export default function Home() {
       <WhyChooseSection />
       <LearningJourneySection />
       <ProjectsSection />
+      <WorkSupportSection />
       <CareerSection />
       <UpcomingBatchesSection />
       <TestimonialsSection />

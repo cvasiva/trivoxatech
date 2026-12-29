@@ -75,6 +75,8 @@ export default function Blogs() {
 
   useEffect(() => {
     setSearch(searchParams.get("q") || "");
+    const requestedPage = Number.parseInt(searchParams.get("page") || "1", 10);
+    setPage(Number.isFinite(requestedPage) && requestedPage > 0 ? requestedPage : 1);
   }, [searchParams]);
 
   const availableCategories = useMemo(
@@ -94,11 +96,12 @@ export default function Blogs() {
 
   usePageMeta({
     ...data.seo,
-    h1: "Learn Today. Build Your Career Tomorrow.",
-    title: "Learning Resources | Trivoxa Technologies",
-    description: "Explore simple technology tutorials, career roadmaps, practical learning guides and career guidance from Trivoxa Technologies.",
-    ogTitle: "Student Learning Hub | Trivoxa Technologies",
-    ogDescription: "Simple technology tutorials, roadmaps and career guidance for students and professionals.",
+    h1: "IT Career Blogs, Tutorials and Learning Resources",
+    title: "IT Career Blogs, Tutorials & Roadmaps | Trivoxa Technologies",
+    description: "Explore IT career roadmaps, programming tutorials, interview questions, practical projects and technology guides for students and working professionals.",
+    ogTitle: "IT Career Blogs, Tutorials & Roadmaps | Trivoxa Technologies",
+    ogDescription: "IT career roadmaps, programming tutorials, interview questions and practical technology guides.",
+    canonical: "https://www.trivoxatechnologies.in/blogs",
   });
 
   useSchema([
@@ -106,16 +109,16 @@ export default function Blogs() {
       "@context": "https://schema.org",
       "@type": "Blog",
       "name": "Trivoxa Learning Resources",
-      "url": "https://trivoxatechnologies.in/blogs",
+      "url": "https://www.trivoxatechnologies.in/blogs",
       "description": "Simple technology tutorials, career roadmaps and practical learning guides.",
-      "publisher": { "@type": "Organization", "name": "Trivoxa Technologies", "url": "https://trivoxatechnologies.in" },
+      "publisher": { "@type": "Organization", "name": "Trivoxa Technologies", "url": "https://www.trivoxatechnologies.in" },
     },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://trivoxatechnologies.in" },
-        { "@type": "ListItem", "position": 2, "name": "Learning Resources", "item": "https://trivoxatechnologies.in/blogs" },
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.trivoxatechnologies.in" },
+        { "@type": "ListItem", "position": 2, "name": "Learning Resources", "item": "https://www.trivoxatechnologies.in/blogs" },
       ],
     },
   ]);
@@ -125,6 +128,13 @@ export default function Blogs() {
   const setCategory = (category) => {
     setActiveCategory(category);
     setPage(1);
+  };
+  const pageSearch = (nextPage) => {
+    const params = new URLSearchParams();
+    if (search.trim()) params.set("q", search.trim());
+    if (nextPage > 1) params.set("page", String(nextPage));
+    const query = params.toString();
+    return query ? `?${query}` : "";
   };
   const updateSearch = (event) => {
     event.preventDefault();
@@ -139,7 +149,7 @@ export default function Blogs() {
           <div className="page-container max-w-5xl text-center">
             <p className="text-sm font-semibold uppercase tracking-wider text-indigo-700">Student Learning Hub</p>
             <h1 className="mt-3 text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl lg:text-5xl">
-              Learn Today. <span className="text-indigo-600">Build Your Career Tomorrow.</span>
+              IT Career Blogs, Tutorials and Learning Resources
             </h1>
             <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
               Explore simple technology tutorials, career roadmaps, interview questions, practical projects and career guidance from Trivoxa Technologies.
@@ -205,13 +215,21 @@ export default function Blogs() {
 
           {totalPages > 1 && (
             <nav aria-label="Article pages" className="mt-8 flex items-center justify-center gap-3">
-              <button type="button" disabled={page === 1} onClick={() => setPage(page - 1)} className="rounded-lg border border-slate-200 px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40">
-                Previous
-              </button>
+              {page > 1 ? (
+                <Link to={`/blogs${pageSearch(page - 1)}`} className="rounded-lg border border-slate-200 px-4 py-2 text-sm hover:border-indigo-300 hover:text-indigo-700">
+                  Previous
+                </Link>
+              ) : (
+                <span aria-disabled="true" className="rounded-lg border border-slate-200 px-4 py-2 text-sm opacity-40">Previous</span>
+              )}
               <span className="text-sm text-slate-600">Page {page} of {totalPages}</span>
-              <button type="button" disabled={page === totalPages} onClick={() => setPage(page + 1)} className="rounded-lg border border-slate-200 px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40">
-                Next
-              </button>
+              {page < totalPages ? (
+                <Link to={`/blogs${pageSearch(page + 1)}`} className="rounded-lg border border-slate-200 px-4 py-2 text-sm hover:border-indigo-300 hover:text-indigo-700">
+                  Next
+                </Link>
+              ) : (
+                <span aria-disabled="true" className="rounded-lg border border-slate-200 px-4 py-2 text-sm opacity-40">Next</span>
+              )}
             </nav>
           )}
         </section>

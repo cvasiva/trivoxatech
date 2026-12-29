@@ -4,4 +4,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /admin
 
-Sitemap: https://trivoxatechnologies.in/sitemap.xml
+Sitemap: https://www.trivoxatechnologies.in/sitemap.xml

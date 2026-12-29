@@ -2,10 +2,10 @@ import { useEffect } from "react";
 
 const DEFAULT = {
   title: "Trivoxa Technologies | IT Training & Cloud Services",
-  description: "Master in-demand tech skills with Trivoxa Technologies. Industry-led courses in Full Stack, UI/UX, Cloud and more. 98% placement rate.",
+  description: "Master in-demand tech skills with Trivoxa Technologies. Explore professional training in Full Stack development, UI/UX, cloud computing and more.",
   keywords: "IT training, web development, cloud computing, UI/UX design, digital marketing, Trivoxa",
-  ogImage: "https://trivoxatechnologies.in/trivoxalogo.png",
-  canonical: "https://trivoxatechnologies.in/",
+  ogImage: "https://www.trivoxatechnologies.in/trivoxalogo.png",
+  canonical: "https://www.trivoxatechnologies.in/",
 };
 
 function setMeta(selector, attr, value) {

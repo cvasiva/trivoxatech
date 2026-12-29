@@ -471,15 +471,15 @@ function FormSection() {
 
 /* ================= MAIN ================= */
 export default function ServicesQuotePage() {
-  usePageMeta({ title: "Get a Quote", description: "Get a custom quote for web development, UI/UX design and digital marketing services from Trivoxa Technologies.", canonical: "https://trivoxatechnologies.in/servicesquote" });
+  usePageMeta({ title: "Get a Quote", description: "Get a custom quote for web development, UI/UX design and digital marketing services from Trivoxa Technologies.", canonical: "https://www.trivoxatechnologies.in/servicesquote" });
   useSchema([
     {
       "@context": "https://schema.org",
       "@type": "Service",
       "name": "Custom Web Development & Engineering",
-      "url": "https://trivoxatechnologies.in/services/quote",
+      "url": "https://www.trivoxatechnologies.in/services/quote",
       "description": "We build scalable, high-performance web applications that convert visitors into loyal customers.",
-      "provider": { "@type": "Organization", "name": "Trivoxa Technologies", "url": "https://trivoxatechnologies.in" },
+      "provider": { "@type": "Organization", "name": "Trivoxa Technologies", "url": "https://www.trivoxatechnologies.in" },
       "areaServed": "Worldwide",
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -505,9 +505,9 @@ export default function ServicesQuotePage() {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://trivoxatechnologies.in" },
-        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://trivoxatechnologies.in/services" },
-        { "@type": "ListItem", "position": 3, "name": "Get a Quote", "item": "https://trivoxatechnologies.in/services/quote" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.trivoxatechnologies.in" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.trivoxatechnologies.in/services" },
+        { "@type": "ListItem", "position": 3, "name": "Get a Quote", "item": "https://www.trivoxatechnologies.in/services/quote" }
       ]
     }
   ]);

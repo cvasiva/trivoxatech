@@ -3,90 +3,90 @@
     "title": "Website Sitemap | Trivoxa Technologies",
     "description": "Browse courses, services, learner resources and contact pages from Trivoxa Technologies.",
     "keywords": "Trivoxa sitemap, IT courses, technology services, learner resources",
-    "canonical": "https://trivoxatechnologies.in/sitemap"
+    "canonical": "https://www.trivoxatechnologies.in/sitemap"
   },
   "/placements/placed-students": {
     "title": "Placed Learners | Trivoxa Technologies",
     "description": "Explore verified career journeys and placement records of Trivoxa learners.",
     "keywords": "Trivoxa learner stories, placement records, IT career journeys",
-    "canonical": "https://trivoxatechnologies.in/placements/placed-students"
+    "canonical": "https://www.trivoxatechnologies.in/placements/placed-students"
   },
   "/placements/assistance": {
     "title": "Placement Assistance | Trivoxa Technologies",
     "description": "Get career assessment, interview preparation, resume support and job search guidance.",
     "keywords": "placement assistance, interview preparation, resume support, career guidance",
-    "canonical": "https://trivoxatechnologies.in/placements/assistance"
+    "canonical": "https://www.trivoxatechnologies.in/placements/assistance"
   },
   "/student-reviews": {
     "title": "Student Reviews | Trivoxa Technologies",
     "description": "Read learner feedback about Trivoxa training, mentors, practical projects and career assistance.",
     "keywords": "Trivoxa student reviews, IT training feedback, learner experiences",
-    "canonical": "https://trivoxatechnologies.in/student-reviews"
+    "canonical": "https://www.trivoxatechnologies.in/student-reviews"
   },
   "/work-support/java-full-stack": {
     "title": "Java Full Stack Work Support | Trivoxa Technologies",
     "description": "Get authorized technical mentoring for Java, Spring Boot, React, APIs and SQL while respecting employer confidentiality.",
     "keywords": "Java full stack mentoring, Spring Boot technical support, developer guidance",
-    "canonical": "https://trivoxatechnologies.in/work-support/java-full-stack"
+    "canonical": "https://www.trivoxatechnologies.in/work-support/java-full-stack"
   },
   "/work-support/python-full-stack": {
     "title": "Python Full Stack Work Support | Trivoxa Technologies",
     "description": "Get authorized technical mentoring for Python, Django, FastAPI, React and SQL while respecting employer confidentiality.",
     "keywords": "Python full stack mentoring, Django technical support, developer guidance",
-    "canonical": "https://trivoxatechnologies.in/work-support/python-full-stack"
+    "canonical": "https://www.trivoxatechnologies.in/work-support/python-full-stack"
   },
   "/work-support/mern-full-stack": {
     "title": "MERN Full Stack Work Support | Trivoxa Technologies",
     "description": "Get authorized technical mentoring for MongoDB, Express, React and Node.js while respecting employer confidentiality.",
     "keywords": "MERN technical mentoring, MongoDB Express React Node support, developer guidance",
-    "canonical": "https://trivoxatechnologies.in/work-support/mern-full-stack"
+    "canonical": "https://www.trivoxatechnologies.in/work-support/mern-full-stack"
   },
   "/work-support/mean-full-stack": {
     "title": "MEAN Full Stack Work Support | Trivoxa Technologies",
     "description": "Get authorized technical mentoring for MongoDB, Express, Angular and Node.js while respecting employer confidentiality.",
     "keywords": "MEAN technical mentoring, Angular Node.js support, developer guidance",
-    "canonical": "https://trivoxatechnologies.in/work-support/mean-full-stack"
+    "canonical": "https://www.trivoxatechnologies.in/work-support/mean-full-stack"
   },
   "/work-support/playwright": {
     "title": "Playwright Automation Work Support | Trivoxa Technologies",
     "description": "Get authorized Playwright and TypeScript testing guidance for automation, API testing and CI/CD workflows.",
     "keywords": "Playwright testing mentoring, TypeScript automation guidance, API testing",
-    "canonical": "https://trivoxatechnologies.in/work-support/playwright"
+    "canonical": "https://www.trivoxatechnologies.in/work-support/playwright"
   },
   "/career-assistance/counseling": {
     "title": "Career Counseling | Trivoxa Technologies",
     "description": "Define a realistic technology career roadmap based on your background, interests and goals.",
     "keywords": "technology career counseling, IT career roadmap, career guidance",
-    "canonical": "https://trivoxatechnologies.in/career-assistance/counseling"
+    "canonical": "https://www.trivoxatechnologies.in/career-assistance/counseling"
   },
   "/career-assistance/interview-preparation": {
     "title": "Interview Preparation | Trivoxa Technologies",
     "description": "Prepare for technical discussions, scenario questions and clear, structured interview communication.",
     "keywords": "IT interview preparation, technical interview coaching, interview practice",
-    "canonical": "https://trivoxatechnologies.in/career-assistance/interview-preparation"
+    "canonical": "https://www.trivoxatechnologies.in/career-assistance/interview-preparation"
   },
   "/career-assistance/mock-interviews": {
     "title": "Mock Interviews | Trivoxa Technologies",
     "description": "Practice technical interviews and get actionable feedback on your answers and delivery.",
     "keywords": "technical mock interviews, IT interview practice, interview feedback",
-    "canonical": "https://trivoxatechnologies.in/career-assistance/mock-interviews"
+    "canonical": "https://www.trivoxatechnologies.in/career-assistance/mock-interviews"
   },
   "/career-assistance/resume-writing": {
     "title": "Professional Resume Writing | Trivoxa Technologies",
     "description": "Present your genuine skills, experience, projects and achievements in a clear, ATS-friendly resume.",
     "keywords": "IT resume writing, ATS-friendly resume, technology career support",
-    "canonical": "https://trivoxatechnologies.in/career-assistance/resume-writing"
+    "canonical": "https://www.trivoxatechnologies.in/career-assistance/resume-writing"
   },
   "/career-assistance/naukri-optimization": {
     "title": "Naukri Profile Optimization | Trivoxa Technologies",
     "description": "Improve your Naukri profile headline, skills, summary and job-search keywords with practical guidance.",
     "keywords": "Naukri profile optimization, job search profile, IT job search guidance",
-    "canonical": "https://trivoxatechnologies.in/career-assistance/naukri-optimization"
+    "canonical": "https://www.trivoxatechnologies.in/career-assistance/naukri-optimization"
   },
   "/career-assistance/linkedin-optimization": {
     "title": "LinkedIn Profile Optimization | Trivoxa Technologies",
     "description": "Strengthen your professional presence with a clear LinkedIn headline, summary and experience section.",
     "keywords": "LinkedIn profile optimization, professional profile guidance, technology careers",
-    "canonical": "https://trivoxatechnologies.in/career-assistance/linkedin-optimization"
+    "canonical": "https://www.trivoxatechnologies.in/career-assistance/linkedin-optimization"
   }
 }

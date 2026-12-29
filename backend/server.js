@@ -19,7 +19,7 @@ app.use(helmet.xssFilter());
 const allowedOrigins = [
   "http://localhost:3000",
   "https://trivoxatechnologies.vercel.app",
-  "https://trivoxatechnologies.in",
+  "https://www.trivoxatechnologies.in",
   "https://www.trivoxatechnologies.in",
   process.env.CLIENT_URL,
 ].filter(Boolean);

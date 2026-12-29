@@ -192,7 +192,7 @@ export default function ServicesPage() {
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
       "name": "Trivoxa Technologies",
-      "url": "https://trivoxatechnologies.in/services",
+      "url": "https://www.trivoxatechnologies.in/services",
       "description": d.hero.paragraph,
       "image": d.hero.img,
       "priceRange": "$$",
@@ -225,8 +225,8 @@ export default function ServicesPage() {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://trivoxatechnologies.in" },
-        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://trivoxatechnologies.in/services" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.trivoxatechnologies.in" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.trivoxatechnologies.in/services" }
       ]
     }
   ]);

@@ -209,7 +209,7 @@ export default function CareersPage() {
     {
       "@context": "https://schema.org",
       "@type": "EmployerAggregateRating",
-      "itemReviewed": { "@type": "Organization", "name": "Trivoxa Technologies", "url": "https://trivoxatechnologies.in" },
+      "itemReviewed": { "@type": "Organization", "name": "Trivoxa Technologies", "url": "https://www.trivoxatechnologies.in" },
       "ratingValue": "4.8",
       "bestRating": "5",
       "ratingCount": "120"
@@ -220,7 +220,7 @@ export default function CareersPage() {
       "title": job.title,
       "description": `${job.title} at Trivoxa Technologies. ${job.type}.`,
       "employmentType": job.type.includes("Full-time") ? "FULL_TIME" : job.type.includes("Contract") ? "CONTRACTOR" : "PART_TIME",
-      "hiringOrganization": { "@type": "Organization", "name": "Trivoxa Technologies", "sameAs": "https://trivoxatechnologies.in" },
+      "hiringOrganization": { "@type": "Organization", "name": "Trivoxa Technologies", "sameAs": "https://www.trivoxatechnologies.in" },
       "jobLocation": { "@type": "Place", "address": { "@type": "PostalAddress", "addressCountry": "US" } },
       "workHours": job.type,
       "datePosted": new Date().toISOString().split("T")[0],
@@ -231,8 +231,8 @@ export default function CareersPage() {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://trivoxatechnologies.in" },
-        { "@type": "ListItem", "position": 2, "name": "Careers", "item": "https://trivoxatechnologies.in/careers" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.trivoxatechnologies.in" },
+        { "@type": "ListItem", "position": 2, "name": "Careers", "item": "https://www.trivoxatechnologies.in/careers" }
       ]
     }
   ]);
