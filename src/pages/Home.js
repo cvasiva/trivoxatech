@@ -74,18 +74,19 @@ function HeroSection() {
   const navigate = useNavigate();
   const scrollToDemo = () => document.getElementById("free-demo")?.scrollIntoView({ behavior: "smooth" });
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-orange-50 via-white to-indigo-50 py-12 sm:py-16 lg:py-20">
+    <section className="relative overflow-hidden bg-gradient-to-br from-orange-50 via-white to-indigo-50 py-8 sm:py-12 lg:py-16 xl:py-20">
       <div className="page-container">
         <div className="grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr]">
           <div className="max-w-2xl">
-            <p className="mb-4 inline-flex rounded-full border border-indigo-100 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-indigo-700 shadow-sm">
+            <p className="mb-4 inline-flex whitespace-nowrap rounded-full border border-indigo-100 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-[0.1em] text-indigo-700 shadow-sm sm:px-4 sm:text-xs sm:tracking-[0.16em]">
               Learn. Practice. Build Your Career.
             </p>
-            <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-              Master In-Demand <span className="text-orange-600">IT Skills.</span> Build Your Future.
+            <h1 className="text-[32px] font-extrabold leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
+              IT Training, Job Support &amp; Interview Assistance in Bangalore
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">
-              Learn industry-relevant technologies through expert-led training, hands-on projects, real-world scenarios, and personalized career guidance.
+              Trivoxa Technologies provides professional IT training, technical job support, interview preparation and career assistance in Bangalore.
+              Learn industry-relevant technologies through expert-led training, practical assignments and real-world projects.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <button onClick={() => navigate("/courses")} className="inline-flex items-center justify-center rounded-lg bg-orange-700 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-200 transition hover:bg-orange-800">
@@ -103,7 +104,7 @@ function HeroSection() {
           </div>
           <div className="relative">
             <div className="absolute -inset-3 rounded-[2rem] bg-indigo-100/60 -rotate-2" />
-            <img src={hero} alt="Students participating in practical IT training" className="relative h-[320px] w-full rounded-[1.5rem] object-cover shadow-2xl sm:h-[420px]" />
+            <img src={hero} alt="Students learning software development at Trivoxa Technologies" width="1200" height="800" fetchPriority="high" className="relative h-[320px] w-full rounded-[1.5rem] object-cover shadow-2xl sm:h-[420px]" />
             <div className="absolute -bottom-5 left-4 right-4 flex items-center justify-between rounded-xl border border-slate-100 bg-white p-4 shadow-xl sm:left-[-20px] sm:right-auto sm:w-[310px]">
               <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"><FaLaptopCode /></div>
               <div className="ml-3 mr-auto">
@@ -144,14 +145,14 @@ function FeaturedCoursesSection() {
       subtitle: "Beginner to advanced with projects",
       image: fullstackImage,
       slug: "mern-full-stack-course-training",
-      alt: "Full stack web development with MERN technologies",
+      alt: "MERN stack development using MongoDB, Express, React and Node.js",
     },
     {
       title: "Advanced UI/UX Product Design",
       subtitle: "Design systems and prototypes",
       image: uiUxImage,
       slug: "ui-ux-design-course-training",
-      alt: "Advanced UI UX product design course",
+      alt: "UI/UX design course with Figma and product design tools",
     },
     {
       title: "Digital Marketing Strategy & Growth",
@@ -165,17 +166,21 @@ function FeaturedCoursesSection() {
   return (
     <section className="section-pad bg-white">
       <div className="page-container">
-        <div className="flex items-end justify-between gap-6">
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end sm:gap-6">
           <div>
-            <h2 className="text-3xl font-extrabold text-slate-950 sm:text-4xl">Explore Top-Tier Courses</h2>
-            <p className="mt-3 text-base text-slate-500">Industry-led programs built for real-world outcomes.</p>
+            <h2 className="text-3xl font-extrabold text-slate-950 sm:text-4xl">Explore Our Professional IT Training Courses</h2>
+            <p className="mt-3 max-w-3xl text-sm text-slate-600 sm:text-base">
+              Upgrade your technical skills with industry-oriented courses in MERN Stack, MEAN Stack, Java Full Stack,
+              Python Full Stack, React JS, Angular, Playwright Automation Testing, AWS, DevOps, ServiceNow,
+              Generative AI, Snowflake and Databricks. Our programs are designed for students, freshers and working professionals.
+            </p>
           </div>
           <button
             type="button"
             onClick={() => navigate("/courses")}
-            className="hidden shrink-0 text-sm font-semibold text-indigo-600 hover:text-indigo-800 sm:inline-flex"
+            className="hidden shrink-0 items-center rounded-lg border border-indigo-300 px-4 py-2.5 text-sm font-semibold text-indigo-600 transition hover:border-indigo-600 hover:bg-indigo-50 hover:text-indigo-800 sm:inline-flex"
           >
-            View all courses <span aria-hidden="true" className="ml-1">→</span>
+            View all courses <FaArrowRight aria-hidden="true" className="ml-2" />
           </button>
         </div>
 
@@ -202,9 +207,10 @@ function FeaturedCoursesSection() {
                   <button
                     type="button"
                     onClick={() => navigate(`/courses/${course.slug}`)}
-                    className="rounded-lg border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-800 transition hover:border-indigo-300 hover:text-indigo-700"
+                    className="inline-flex items-center justify-center whitespace-nowrap rounded-lg border border-slate-300 px-3 py-3 text-sm font-semibold text-slate-800 transition hover:border-indigo-300 hover:text-indigo-700"
                   >
-                    View Syllabus <span aria-hidden="true">→</span>
+                    <span>View Syllabus</span>
+                    <FaArrowRight aria-hidden="true" className="ml-2 shrink-0" />
                   </button>
                 </div>
               </div>
@@ -295,7 +301,7 @@ function WhyChooseSection() {
     <section className="section-pad bg-slate-50">
       <div className="page-container">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-extrabold text-slate-950 sm:text-4xl">Learn Skills That Matter in the Real World</h2>
+          <h2 className="text-3xl font-extrabold text-slate-950 sm:text-4xl">Why Choose Trivoxa Technologies?</h2>
           <p className="mt-3 text-slate-600">Our training programs focus on practical knowledge, industry expectations, and professional development.</p>
         </div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -318,7 +324,7 @@ function LearningJourneySection() {
       <div className="page-container">
         <div className="max-w-3xl">
           <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-600">Learning Journey</p>
-          <h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">Your Journey from Learning to Career Readiness</h2>
+          <h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">Your Step-by-Step Learning Roadmap</h2>
         </div>
         <div className="mt-10 grid gap-4 md:grid-cols-3 lg:grid-cols-6">
           {learningSteps.map(([title, text], index) => (
@@ -350,8 +356,11 @@ function ProjectsSection() {
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-300">Practical Projects</p>
-            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Learn by Building Real-World Applications</h2>
-            <p className="mt-4 max-w-xl leading-7 text-slate-300">Move beyond theoretical learning with practical assignments, coding challenges, and industry-oriented projects.</p>
+            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Corporate Training and IT Solutions</h2>
+            <p className="mt-4 max-w-xl leading-7 text-slate-300">
+              Trivoxa Technologies provides customized corporate training, software development, product engineering,
+              IT consulting, staff augmentation and technology solutions to support business growth and workforce development.
+            </p>
             <button onClick={() => navigate("/courses")} className="mt-7 rounded-lg bg-orange-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-800">Explore Practical Training</button>
           </div>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
@@ -386,8 +395,12 @@ function WorkSupportSection() {
       <div className="page-container">
         <div className="max-w-3xl">
           <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-600">Work &amp; Job Support</p>
-          <h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">Facing Technical Challenges at Work?</h2>
-          <p className="mt-3 text-slate-600">Get personalized technical mentoring to improve your understanding, troubleshoot development challenges, and strengthen your professional skills.</p>
+          <h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">Professional IT Job Support in Bangalore</h2>
+          <p className="mt-3 text-slate-600">
+            Improve your technical skills with personalized job support and expert mentorship.
+            Get guidance on software development, debugging, API integration, automation testing,
+            application architecture, cloud technologies and technical problem-solving.
+          </p>
         </div>
         <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1fr]">
           <div className="rounded-2xl border border-slate-200 bg-white p-6">
@@ -432,8 +445,11 @@ function CareerSection() {
       <div className="page-container">
         <div className="max-w-3xl">
           <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-600">Career Assistance</p>
-          <h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">Build Your Skills. Strengthen Your Career.</h2>
-          <p className="mt-3 text-slate-600">Get personalized guidance to prepare for interviews and present your professional skills confidently.</p>
+          <h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">Technical Interview Preparation and Assistance</h2>
+          <p className="mt-3 text-slate-600">
+            Prepare confidently for IT interviews with technical mock interviews, coding assessments,
+            resume reviews, project explanation practice and personalized feedback from industry professionals.
+          </p>
         </div>
         <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map(([Icon, title, text]) => (
@@ -460,7 +476,7 @@ function UpcomingBatchesSection() {
       <div className="page-container">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-600">Training Batches</p>
-          <h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">Find Your Next Training Batch</h2>
+          <h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">Upcoming IT Training Batches</h2>
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           {featured.map((course) => (
@@ -495,7 +511,7 @@ function TestimonialsSection() {
         <div className="flex items-end justify-between gap-4">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-600">Learner Stories</p>
-            <h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">What Our Learners Say</h2>
+            <h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">Student Success Stories</h2>
           </div>
           <div className="hidden gap-2 sm:flex">
             <button aria-label="Previous testimonial" onClick={() => scroll(-1)} className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300"><FaArrowLeft /></button>
@@ -563,7 +579,7 @@ function DemoSection() {
         <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
           <div className="text-white">
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-300">Free Demo</p>
-            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Not Sure Which Course to Choose?</h2>
+            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Start Your IT Career with Trivoxa Technologies</h2>
             <p className="mt-4 max-w-lg leading-7 text-indigo-100">Book a free demo and discuss your learning goals, available courses, and a personalized career roadmap with our team.</p>
           </div>
           <form onSubmit={submit} noValidate className="rounded-2xl bg-white p-5 shadow-2xl sm:p-7">
@@ -639,9 +655,10 @@ function FAQSection() {
 
 export default function Home() {
   usePageMeta({
-    title: "IT Courses and Career Training - Trivoxa Technologies",
-    description: "Professional IT course training, practical projects, work support, and career development.",
-    keywords: "IT training, full stack courses, cloud courses, career assistance",
+    title: "IT Training & Job Support in Bangalore | Trivoxa Technologies",
+    description: "Trivoxa Technologies offers IT training, job support, interview assistance, full stack development, AI, cloud and software testing courses in Bangalore.",
+    keywords: "Trivoxa Technologies, IT training institute in Bangalore, software training institute in Marathahalli, IT job support, interview assistance, MERN stack training, MEAN stack training, Python full stack training, Java full stack training, React JS training, Angular training, Playwright automation testing, ServiceNow training, AWS training, DevOps training, Generative AI training, Agentic AI training, Snowflake training, Databricks training, corporate training Bangalore, online IT courses, classroom IT training",
+    canonical: "https://trivoxatechnologies.in/",
   });
   useSchema([
     {
@@ -650,6 +667,30 @@ export default function Home() {
       name: "Trivoxa Technologies",
       url: "https://trivoxatechnologies.in/",
       description: "Professional IT training, practical learning, technical mentoring, and career development.",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://trivoxatechnologies.in/",
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map(([question, answer]) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: answer,
+        },
+      })),
     },
   ]);
 

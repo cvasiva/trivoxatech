@@ -35,7 +35,7 @@ function HeroSection({ d }) {
             ))}
           </div>
         </div>
-        <img src={d.hero.img} alt="services" className="rounded-xl w-full h-56 sm:h-72 lg:h-[420px] object-cover" />
+        <img src={d.hero.img} alt="Professional IT services" className="rounded-xl w-full h-56 sm:h-72 lg:h-[420px] object-cover" />
       </div>
     </section>
   );
@@ -192,7 +192,7 @@ export default function ServicesPage() {
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
       "name": "Trivoxa Technologies",
-      "url": "https://trivoxatech.com/services",
+      "url": "https://trivoxatechnologies.in/services",
       "description": d.hero.paragraph,
       "image": d.hero.img,
       "priceRange": "$$",
@@ -225,8 +225,8 @@ export default function ServicesPage() {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://trivoxatech.com" },
-        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://trivoxatech.com/services" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://trivoxatechnologies.in" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://trivoxatechnologies.in/services" }
       ]
     }
   ]);

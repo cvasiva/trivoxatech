@@ -90,12 +90,12 @@
       "ctaImg": "Students learning IT skills at Trivoxa"
     },
     "title": "Tech Blog & Insights | Trivoxa Technologies",
-    "description": "Explore the latest articles on UI development, ReactJS, Angular, Data Science, Cloud Computing, Java Full Stack, Digital Marketing, Python, and Database from Trivoxa's expert team.",
+    "description": "Read practical articles on React, Angular, data science, cloud, Java, digital marketing, Python and databases from Trivoxa Technologies.",
     "keywords": "UI development, ReactJS, Angular, Data Science, Cloud Computing, Java Full Stack, Digital Marketing, Python, Database",
     "ogTitle": "Trivoxa Insights | Tech Blog",
     "ogDescription": "Weekly updates on industry trends, career tips, and technological breakthroughs from Trivoxa.",
     "ogImage": "",
-    "canonical": "https://trivoxatech.com/blogs"
+    "canonical": "https://trivoxatechnologies.in/blogs"
   },
   "posts": [
     {

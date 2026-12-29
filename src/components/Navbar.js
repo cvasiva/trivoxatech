@@ -62,6 +62,8 @@ const Navbar = () => {
   const [isResourcesOpen, setIsResourcesOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('Full Stack Development');
   const coursesMenuRef = useRef(null);
+  const resourcesMenuRef = useRef(null);
+  const mobileMenuRef = useRef(null);
   const navigate = useNavigate();
 
   const selectedMenuCategory = courseMenuCategories.find((item) => item.label === selectedCategory)
@@ -70,14 +72,38 @@ const Navbar = () => {
     selectedMenuCategory.categories.includes(course.category)
   );
 
+  const scrollMobileMenuToTop = () => {
+    window.requestAnimationFrame(() => {
+      mobileMenuRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  };
+
+  const navigateMobileSubmenu = (path) => {
+    setIsCoursesOpen(false);
+    setIsResourcesOpen(false);
+    setIsOpen(false);
+    navigate(path);
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    });
+  };
+
   useEffect(() => {
     const handleOutsideClick = (event) => {
-      if (coursesMenuRef.current && !coursesMenuRef.current.contains(event.target)) {
+      const insideDesktopMenu = coursesMenuRef.current?.contains(event.target);
+      const insideResourcesMenu = resourcesMenuRef.current?.contains(event.target);
+      const insideMobileMenu = mobileMenuRef.current?.contains(event.target);
+      if (!insideDesktopMenu && !insideResourcesMenu && !insideMobileMenu) {
         setIsCoursesOpen(false);
+        setIsResourcesOpen(false);
       }
     };
     const handleEscape = (event) => {
-      if (event.key === 'Escape') setIsCoursesOpen(false);
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        setIsCoursesOpen(false);
+        setIsResourcesOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleOutsideClick);
     document.addEventListener('keydown', handleEscape);
@@ -86,6 +112,26 @@ const Navbar = () => {
       document.removeEventListener('keydown', handleEscape);
     };
   }, []);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen || !isCoursesOpen) return undefined;
+    const timer = window.setTimeout(() => {
+      mobileMenuRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+      document.getElementById('mobile-course-list')?.scrollTo({ top: 0, behavior: 'auto' });
+      const selectedChip = document.querySelector('[data-mobile-course-category][aria-pressed="true"]');
+      selectedChip?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }, 50);
+    return () => window.clearTimeout(timer);
+  }, [isOpen, isCoursesOpen, selectedCategory]);
 
   const scrollToForm = () => {
     navigate('/contact');
@@ -104,15 +150,15 @@ const Navbar = () => {
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="flex items-center justify-between h-16 sm:h-18 md:h-20 lg:h-20">
+      <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8 relative">
+        <div className="flex items-center justify-between h-16 sm:h-[4.5rem] md:h-20">
           <div className="flex items-center flex-shrink-0">
             <Link to="/" className="flex items-center">
-              <img src={logo} alt="Trivoxa logo" className="w-[120px] min-[1020px]:w-[200px]" />
+              <img src={logo} alt="Trivoxa logo" className="w-[110px] sm:w-[135px] md:w-[160px] xl:w-[200px]" />
             </Link>
           </div>
 
-          <div className="hidden lg:flex lg:items-center lg:gap-6 xl:gap-8">
+          <div className="hidden xl:flex xl:items-center xl:gap-6 2xl:gap-8">
             <nav className="flex items-center lg:space-x-1 xl:space-x-2">
               <NavLink end to="/" className={({isActive}) => isActive ? 'px-3 xl:px-4 py-2 border-b-2 border-indigo-600 text-indigo-600 font-semibold text-sm xl:text-base' : 'text-gray-700 hover:text-indigo-600 px-3 xl:px-4 py-2 text-sm xl:text-base'}>Home</NavLink>
               <div
@@ -233,8 +279,8 @@ const Navbar = () => {
                   </div>
                 )}
               </div>
-              <div className="relative" onMouseEnter={() => setIsResourcesOpen(true)} onMouseLeave={() => setIsResourcesOpen(false)}>
-                <button type="button" onClick={() => setIsResourcesOpen((open) => !open)} className="inline-flex items-center gap-1 px-2 py-2 text-sm text-gray-700 hover:text-indigo-600 xl:px-3 xl:text-base" aria-expanded={isResourcesOpen}>
+              <div ref={resourcesMenuRef} className="relative" onMouseEnter={() => setIsResourcesOpen(true)} onMouseLeave={() => setIsResourcesOpen(false)}>
+                <button type="button" onClick={() => setIsResourcesOpen(true)} className="inline-flex items-center gap-1 px-2 py-2 text-sm text-gray-700 hover:text-indigo-600 xl:px-3 xl:text-base" aria-expanded={isResourcesOpen}>
                   Resources <FaChevronDown className="text-[10px]" />
                 </button>
                 {isResourcesOpen && (
@@ -254,76 +300,120 @@ const Navbar = () => {
             </div>
           </div>
 
-          <div className="lg:hidden">
-            <button onClick={() => setIsOpen(!isOpen)} className="text-gray-700 focus:outline-none p-2">
-              <svg className="w-5 sm:w-6 h-5 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          <div className="xl:hidden">
+            <button
+              type="button"
+              onClick={() => {
+                if (isOpen) {
+                  setIsCoursesOpen(false);
+                  setIsResourcesOpen(false);
+                }
+                setIsOpen(!isOpen);
+              }}
+              className="flex h-11 w-11 items-center justify-center rounded-lg text-gray-700 transition hover:bg-indigo-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation"
+            >
+              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                {isOpen
+                  ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                  : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />}
               </svg>
             </button>
           </div>
         </div>
 
         {isOpen && (
-          <div className="lg:hidden pb-3 sm:pb-4 border-t border-gray-100">
-            <div className="space-y-1 sm:space-y-2">
-              <NavLink end to="/" className={({isActive}) => isActive ? 'block px-3 py-2 border-l-2 border-indigo-600 text-indigo-600 font-semibold text-sm' : 'block text-gray-700 px-3 py-2 text-sm'} onClick={() => setIsOpen(false)}>Home</NavLink>
-              <NavLink to="/about" className={({isActive}) => isActive ? 'block px-3 py-2 border-l-2 border-indigo-600 text-indigo-600 font-semibold text-sm' : 'block text-gray-700 px-3 py-2 text-sm'} onClick={() => setIsOpen(false)}>About</NavLink>
+          <div
+            id="mobile-navigation"
+            ref={mobileMenuRef}
+            className="fixed inset-x-0 top-16 z-[60] max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-gray-100 bg-white px-4 pb-6 pt-3 shadow-xl sm:top-[4.5rem] sm:max-h-[calc(100dvh-4.5rem)] sm:px-6 md:top-20 md:max-h-[calc(100dvh-5rem)]"
+          >
+            <div className="mx-auto max-w-3xl space-y-1">
+              <NavLink end to="/" className={({isActive}) => isActive ? 'block rounded-lg border-l-2 border-indigo-600 bg-indigo-50 px-3 py-3 text-indigo-700 font-semibold text-sm' : 'block rounded-lg px-3 py-3 text-gray-700 text-sm hover:bg-gray-50'} onClick={() => navigateMobileSubmenu('/')}>Home</NavLink>
               <div>
                 <button
                   type="button"
-                  onClick={() => setIsCoursesOpen((open) => !open)}
-                  className="w-full flex items-center justify-between text-gray-700 px-3 py-2 text-sm"
+                  onClick={() => {
+                    setIsCoursesOpen((open) => {
+                      if (!open) scrollMobileMenuToTop();
+                      return !open;
+                    });
+                  }}
+                  className="w-full flex items-center justify-between rounded-lg px-3 py-3 text-left text-sm font-semibold text-gray-800 hover:bg-gray-50"
                   aria-expanded={isCoursesOpen}
+                  aria-controls="mobile-course-list"
                 >
                   All Courses
                   <FaChevronDown className={`text-xs transition-transform ${isCoursesOpen ? 'rotate-180' : ''}`} />
                 </button>
                 {isCoursesOpen && (
-                  <div className="ml-3 mr-3 mb-2 rounded-lg border border-gray-200 bg-gray-50 p-2">
+                  <div id="mobile-course-list" className="mb-3 rounded-xl border border-gray-200 bg-gray-50 p-3 sm:p-4">
                     <NavLink
                       to="/courses"
-                      onClick={() => { setIsCoursesOpen(false); setIsOpen(false); }}
-                      className="block rounded px-3 py-2 text-sm font-semibold text-indigo-600"
+                      onClick={() => navigateMobileSubmenu('/courses')}
+                      className="mb-3 block rounded-lg bg-white px-3 py-2.5 text-sm font-bold text-indigo-700 shadow-sm"
                     >
                       View All Courses
                     </NavLink>
-                    {courseMenuCategories.map((category) => (
+                    <div className="mb-3 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:thin]" aria-label="Course categories">
+                      {courseMenuCategories.map((category) => (
                       <button
                         key={category.label}
                         type="button"
+                        data-mobile-course-category
                         onClick={() => {
                           setSelectedCategory(category.label);
-                          navigate(category.categories[0]
-                            ? `/courses?category=${encodeURIComponent(category.categories[0])}`
-                            : '/courses');
-                          setIsCoursesOpen(false);
-                          setIsOpen(false);
+                          window.requestAnimationFrame(() => {
+                            document.getElementById('mobile-course-list')?.scrollTo({ top: 0, behavior: 'smooth' });
+                          });
                         }}
-                        className="block w-full rounded px-3 py-2 text-left text-sm text-gray-700 hover:bg-white"
+                        aria-pressed={selectedCategory === category.label}
+                        className={`shrink-0 rounded-full border px-3 py-2 text-xs font-semibold transition ${
+                          selectedCategory === category.label
+                            ? 'border-indigo-600 bg-indigo-600 text-white'
+                            : 'border-gray-200 bg-white text-gray-700 hover:border-indigo-300'
+                        }`}
                       >
                         {category.label}
                       </button>
-                    ))}
+                      ))}
+                    </div>
+                    <p className="mb-2 px-1 text-xs font-bold uppercase tracking-wide text-gray-500">{selectedMenuCategory.label}</p>
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      {visibleCourses.map((course) => (
+                        <Link
+                          key={course.id}
+                          to={`/courses/${course.slug}`}
+                          onClick={() => navigateMobileSubmenu(`/courses/${course.slug}`)}
+                          className="flex min-h-11 items-center justify-between gap-3 rounded-lg bg-white px-3 py-2.5 text-sm font-medium text-gray-800 shadow-sm transition hover:text-indigo-700"
+                        >
+                          <span>{course.menuTitle || course.title.replace(' Course Training', '')}</span>
+                          <FaChevronRight className="shrink-0 text-xs text-indigo-500" />
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>
               <div className="border-t border-gray-100 pt-2">
-                <button type="button" onClick={() => setIsResourcesOpen((open) => !open)} aria-expanded={isResourcesOpen} className="flex w-full items-center justify-between px-3 py-2 text-sm font-medium text-gray-700">
+                <button type="button" onClick={() => setIsResourcesOpen((open) => !open)} aria-expanded={isResourcesOpen} aria-controls="mobile-resource-list" className="flex w-full items-center justify-between rounded-lg px-3 py-3 text-sm font-semibold text-gray-800 hover:bg-gray-50">
                   Resources <FaChevronDown className={`text-xs transition-transform ${isResourcesOpen ? "rotate-180" : ""}`} />
                 </button>
                 {isResourcesOpen && (
-                  <div className="ml-3 border-l border-gray-200 pl-2">
-                    <Link to="/blogs" onClick={() => { setIsResourcesOpen(false); setIsOpen(false); }} className="block px-3 py-2 text-sm text-gray-700">Blogs</Link>
-                    <Link to="/placements/placed-students" onClick={() => { setIsResourcesOpen(false); setIsOpen(false); }} className="block px-3 py-2 text-sm text-gray-700">Placements</Link>
-                    <Link to="/student-reviews" onClick={() => { setIsResourcesOpen(false); setIsOpen(false); }} className="block px-3 py-2 text-sm text-gray-700">Student Reviews</Link>
+                  <div id="mobile-resource-list" className="mb-2 grid grid-cols-1 gap-1 pl-3 sm:grid-cols-3">
+                    <Link to="/blogs" onClick={() => navigateMobileSubmenu('/blogs')} className="rounded-lg px-3 py-2.5 text-sm text-gray-700 hover:bg-indigo-50">Blogs</Link>
+                    <Link to="/placements/placed-students" onClick={() => navigateMobileSubmenu('/placements/placed-students')} className="rounded-lg px-3 py-2.5 text-sm text-gray-700 hover:bg-indigo-50">Placements</Link>
+                    <Link to="/student-reviews" onClick={() => navigateMobileSubmenu('/student-reviews')} className="rounded-lg px-3 py-2.5 text-sm text-gray-700 hover:bg-indigo-50">Student Reviews</Link>
                   </div>
                 )}
               </div>
-              <NavLink to="/about" className={({isActive}) => isActive ? 'block px-3 py-2 border-l-2 border-indigo-600 text-indigo-600 font-semibold text-sm' : 'block text-gray-700 px-3 py-2 text-sm'} onClick={() => setIsOpen(false)}>About Us</NavLink>
-              <NavLink to="/contact" className={({isActive}) => isActive ? 'block px-3 py-2 border-l-2 border-indigo-600 text-indigo-600 font-semibold text-sm' : 'block text-gray-700 px-3 py-2 text-sm'} onClick={() => setIsOpen(false)}>Contact Us</NavLink>
-              <div className="pt-2 sm:pt-3 border-t border-gray-100 mt-2 sm:mt-3">
-                <button onClick={handleBookDemo} className="block text-gray-700 py-2 px-3 text-sm hover:text-indigo-600">Book Free Demo</button>
-                <button onClick={handleEnroll} className="block mt-2 px-3 py-2 bg-orange-700 text-white rounded text-center text-sm hover:bg-orange-800 transition">Enroll Now</button>
+              <NavLink to="/about" className={({isActive}) => isActive ? 'block rounded-lg border-l-2 border-indigo-600 bg-indigo-50 px-3 py-3 text-indigo-700 font-semibold text-sm' : 'block rounded-lg px-3 py-3 text-gray-700 text-sm hover:bg-gray-50'} onClick={() => setIsOpen(false)}>About Us</NavLink>
+              <NavLink to="/contact" className={({isActive}) => isActive ? 'block rounded-lg border-l-2 border-indigo-600 bg-indigo-50 px-3 py-3 text-indigo-700 font-semibold text-sm' : 'block rounded-lg px-3 py-3 text-gray-700 text-sm hover:bg-gray-50'} onClick={() => setIsOpen(false)}>Contact Us</NavLink>
+              <div className="mt-3 grid grid-cols-1 gap-2 border-t border-gray-100 pt-4 sm:grid-cols-2">
+                <button onClick={handleBookDemo} className="w-full rounded-lg border border-indigo-600 bg-white px-4 py-3 text-sm font-semibold text-indigo-700 hover:bg-indigo-50">Book Free Demo</button>
+                <button onClick={handleEnroll} className="w-full rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white hover:bg-indigo-700">Enroll Now</button>
               </div>
             </div>
           </div>

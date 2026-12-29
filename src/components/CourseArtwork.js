@@ -6,17 +6,21 @@ import {
   SiGoogleanalytics, SiGithubactions, SiKubernetes,
   SiDocker, SiJenkins, SiTerraform,
 } from "react-icons/si";
-import fullStackArtwork from "../images/fullstack.jpg";
-import technicalCourseArtwork from "../images/infosection.png";
 import awsCourseArtwork from "../images/aws-cloud-course.png";
 import angularCourseArtwork from "../images/angular-course.png";
 import digitalMarketingCourseArtwork from "../images/digital-marketing-course.png";
+import devopsCourseArtwork from "../images/devops-sre-course.png";
+import databricksCourseArtwork from "../images/databricks-course.png";
+import generativeAiCourseArtwork from "../images/generative-ai-course.png";
+import agenticAiCourseArtwork from "../images/agentic-ai-course.png";
 import javaCourseArtwork from "../images/java-full-stack-course.png";
+import meanCourseArtwork from "../images/mean-full-stack-course.png";
 import mernCourseArtwork from "../images/mern-full-stack-course.png";
 import playwrightCourseArtwork from "../images/playwright-course.png";
 import pythonCourseArtwork from "../images/python-full-stack-course.png";
 import reactCourseArtwork from "../images/react-course.png";
 import serviceNowCourseArtwork from "../images/servicenow-course.png";
+import snowflakeCourseArtwork from "../images/snowflake-course.png";
 import uiUxArtwork from "../images/ui-ux-course.png";
 
 const technologyMarks = {
@@ -72,8 +76,9 @@ const courseImageArtwork = {
     fit: "cover",
   },
   "devops-sre-course-training": {
-    src: technicalCourseArtwork,
+    src: devopsCourseArtwork,
     alt: "DevOps and SRE course illustration featuring deployment, Kubernetes, Docker, and monitoring",
+    fit: "cover",
   },
   "digital-marketing-course-training": {
     src: digitalMarketingCourseArtwork,
@@ -86,8 +91,9 @@ const courseImageArtwork = {
     fit: "cover",
   },
   "mean-full-stack-course-training": {
-    src: fullStackArtwork,
+    src: meanCourseArtwork,
     alt: "MEAN stack course illustration featuring MongoDB, Express, Angular, and Node.js",
+    fit: "cover",
   },
   "mern-full-stack-course-training": {
     src: mernCourseArtwork,
@@ -130,20 +136,24 @@ const courseImageArtwork = {
     fit: "cover",
   },
   "generative-ai-genai-course-training": {
-    src: fullStackArtwork,
-    alt: "Generative AI course illustration",
+    src: generativeAiCourseArtwork,
+    alt: "Generative AI course illustration featuring prompt engineering, retrieval augmented generation, model fine-tuning, and deployment",
+    fit: "cover",
   },
   "agentic-ai-course-training": {
-    src: fullStackArtwork,
-    alt: "Agentic AI course illustration",
+    src: agenticAiCourseArtwork,
+    alt: "Agentic AI course illustration featuring agent design, tool use, multi-agent systems, evaluation, and deployment",
+    fit: "cover",
   },
   "snowflake-data-engineering-course-training": {
-    src: technicalCourseArtwork,
-    alt: "Snowflake data engineering course illustration",
+    src: snowflakeCourseArtwork,
+    alt: "Snowflake course illustration featuring data ingestion, virtual warehouses, security, and analytics",
+    fit: "cover",
   },
   "databricks-data-engineering-course-training": {
-    src: technicalCourseArtwork,
-    alt: "Databricks data engineering course illustration",
+    src: databricksCourseArtwork,
+    alt: "Databricks course illustration featuring lakehouse architecture, data engineering, SQL analytics, and workflows",
+    fit: "cover",
   },
   "digital-marketing-ai-course-training": {
     src: digitalMarketingCourseArtwork,

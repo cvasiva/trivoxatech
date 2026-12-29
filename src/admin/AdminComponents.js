@@ -176,7 +176,7 @@ export function SeoSection({ data, update, altTagFields = [] }) {
             <Input value={seo.title || ""} onChange={(v) => upd("title", v)} placeholder="Page title for search engines" />
           </Field>
           <Field label="Canonical URL" hint="Full URL to prevent duplicate content">
-            <Input value={seo.canonical || ""} onChange={(v) => upd("canonical", v)} placeholder="https://trivoxatech.com/page" />
+            <Input value={seo.canonical || ""} onChange={(v) => upd("canonical", v)} placeholder="https://trivoxatechnologies.in/page" />
           </Field>
         </Grid2>
         <Field label="Meta Description" hint="Shown under title in Google results (150–160 chars)">

@@ -4,6 +4,7 @@ import { FaCheckCircle, FaBriefcase, FaArrowRight, FaCode, FaTimes } from "react
 import Footer from "../components/Footer";
 import PlacementCard from "../components/PlacementCard";
 import { placementRecords } from "../data/placementRecords";
+import staticRouteSeo from "../data/staticRouteSeo.json";
 import usePageMeta from "../hooks/usePageMeta";
 import { api } from "../utils/api";
 import logo from "../images/trivoxalogo.png";
@@ -13,10 +14,7 @@ export function PlacedStudentsPage() {
   const closeButtonRef = useRef(null);
   const activeTriggerRef = useRef(null);
 
-  usePageMeta({
-    title: "Placed Learners | Trivoxa Technologies",
-    description: "Explore verified career journeys and placement records of Trivoxa learners.",
-  });
+  usePageMeta(staticRouteSeo["/placements/placed-students"]);
 
   useEffect(() => {
     if (!selectedCandidate) return undefined;
@@ -36,10 +34,10 @@ export function PlacedStudentsPage() {
 
   return (
     <main>
-      <section className="bg-gradient-to-br from-indigo-50 via-white to-slate-50 py-14 sm:py-20">
+      <section className="bg-gradient-to-br from-indigo-50 via-white to-slate-50 py-10 sm:py-12 lg:py-14 xl:py-16">
         <div className="page-container max-w-4xl text-center">
           <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-600">Our Learners. Their Achievements.</p>
-          <h1 className="mt-3 text-4xl font-extrabold text-slate-950 sm:text-5xl">Meet Our Successfully Placed Learners</h1>
+          <h1 className="mt-3 text-[32px] font-extrabold leading-tight text-slate-950 sm:text-5xl">Meet Our Successfully Placed Learners</h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600">
             From technical learning to professional career growth, discover the achievements of learners who trained at Trivoxa Technologies.
           </p>
@@ -49,7 +47,7 @@ export function PlacedStudentsPage() {
         </div>
       </section>
 
-      <section className="section-pad bg-white">
+      <section className="bg-white pb-16 pt-10 sm:pb-16 sm:pt-12 lg:pb-20 lg:pt-14">
         <div className="page-container">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {placementRecords.map((candidate) => (
@@ -211,10 +209,7 @@ export function StudentStoryPage() {
 }
 
 export function PlacementAssistancePage() {
-  usePageMeta({
-    title: "Placement Assistance | Trivoxa Technologies",
-    description: "Career assessment, interview preparation, resumes and job search guidance.",
-  });
+  usePageMeta(staticRouteSeo["/placements/assistance"]);
   const navigate = useNavigate();
   const [candidateType, setCandidateType] = useState("Fresher");
   const [submitted, setSubmitted] = useState(false);

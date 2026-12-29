@@ -1,197 +1,232 @@
-import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { FaArrowLeft } from "react-icons/fa";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import Footer from "../components/Footer";
 import EnrollForm from "../components/EnrollForm";
-import ContactForm from "../components/ContactForm";
 import staticBlogDetail from "../data/blogDetailData.json";
 import useSchema from "../hooks/useSchema";
 import usePageData from "../hooks/usePageData";
 import usePageMeta from "../hooks/usePageMeta";
 
-const toSlug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const toSlug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+const getHeading = (block) => {
+  const match = block.split("\n", 1)[0].match(/^\*\*(.+)\*\*$/);
+  return match?.[1] || "";
+};
 
-const blogs = staticBlogDetail.posts;
-export { blogs };
+const courseRecommendations = [
+  { match: /playwright|automation testing/, title: "Playwright Automation Testing", slug: "playwright-automation-testing-course-training" },
+  { match: /react|mern|full stack/, title: "MERN Full Stack", slug: "mern-full-stack-course-training" },
+  { match: /angular|mean/, title: "MEAN Full Stack", slug: "mean-full-stack-course-training" },
+  { match: /java|spring boot/, title: "Java Full Stack", slug: "java-full-stack-developer-course-training" },
+  { match: /python/, title: "Python Full Stack", slug: "python-full-stack-developer-course-training" },
+  { match: /prompt engineering|generative ai|\bai\b/, title: "Generative AI", slug: "generative-ai-genai-course-training" },
+  { match: /aws|cloud|devops/, title: "AWS Cloud Computing", slug: "aws-cloud-computing-course-training" },
+  { match: /digital marketing|seo/, title: "Digital Marketing", slug: "digital-marketing-course-training" },
+];
 
-/* ================= STICKY BACK ================= */
-function StickyBack() {
-  const navigate = useNavigate();
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 120);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+function getRecommendedCourse(blog) {
+  const text = `${blog.title} ${blog.subtitle || ""} ${blog.tag || ""}`.toLowerCase();
+  return courseRecommendations.find(({ match }) => match.test(text)) || {
+    title: "Explore our IT courses",
+    slug: "",
+  };
+}
+
+function ArticleContent({ content, headings }) {
+  const blocks = content.split(/\n\s*\n/).filter(Boolean);
+  let headingIndex = 0;
+
   return (
-    <button
-      onClick={() => navigate("/blogs")}
-      className={`fixed top-24 left-4 sm:left-6 lg:left-8 z-50 flex items-center gap-2 bg-white border border-gray-200 shadow-md px-3 sm:px-4 py-2 rounded-full text-sm font-medium text-gray-700 hover:text-indigo-600 hover:border-indigo-300 transition-all duration-300 ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
-      }`}
-    >
-      <FaArrowLeft className="text-xs" />
-      <span className="hidden sm:inline">Back to Blogs</span>
-      <span className="sm:hidden">Back</span>
-    </button>
+    <div className="space-y-5 text-base leading-8 text-slate-700">
+      {blocks.map((block, index) => {
+        const lines = block.split("\n");
+        const heading = getHeading(block);
+        if (heading) {
+          const body = lines.slice(1).join(" ").replace(/\*\*/g, "").trim();
+          const id = headings[headingIndex]?.id;
+          headingIndex += 1;
+          return (
+            <section key={index} id={id} className="scroll-mt-28">
+              <h2 className="mb-2 text-xl font-bold leading-snug text-slate-900 sm:text-2xl">{heading}</h2>
+              {body && <p>{body}</p>}
+            </section>
+          );
+        }
+        if (block.startsWith("```") && block.endsWith("```")) {
+          return <pre key={index} className="overflow-x-auto rounded-xl bg-slate-900 p-4 text-sm leading-6 text-slate-100"><code>{block.slice(3, -3).trim()}</code></pre>;
+        }
+        if (lines.every((line) => /^\s*[-*]\s+/.test(line))) {
+          return (
+            <ul key={index} className="list-disc space-y-2 pl-6">
+              {lines.map((line, lineIndex) => <li key={lineIndex}>{line.replace(/^\s*[-*]\s+/, "")}</li>)}
+            </ul>
+          );
+        }
+        return <p key={index} className="whitespace-pre-line">{block.replace(/\*\*/g, "").replace(/^\*(.+)\*$/, "$1")}</p>;
+      })}
+    </div>
   );
 }
 
 export default function BlogDetail() {
   const { slug } = useParams();
-  const navigate = useNavigate();
-  const blogDetailData = usePageData("blogDetailData", staticBlogDetail);
-  const blogs = blogDetailData?.posts || staticBlogDetail.posts;
-  const blog = blogs.find((b) => toSlug(b.title) === slug) || blogs.find((b) => b.id === parseInt(slug));
-  const d = blogDetailData;
-  const postSeo = blog?.seo || {};
+  const data = usePageData("blogDetailData", staticBlogDetail);
+  const blogs = data?.posts || staticBlogDetail.posts || [];
+  const blog = blogs.find((post) => toSlug(post.title) === slug) || blogs.find((post) => post.id === parseInt(slug, 10));
+  const [showEnroll, setShowEnroll] = useState(false);
+  const content = blog?.content || "";
+  const headings = useMemo(
+    () => content.split(/\n\s*\n/).map((block, index) => ({ title: getHeading(block), id: `section-${index}-${toSlug(getHeading(block))}` })).filter(({ title }) => title),
+    [content]
+  );
+
   usePageMeta({
-    title:          postSeo.title       || (blog ? blog.title : ""),
-    description:    postSeo.description || (blog ? blog.desc  : ""),
-    keywords:       postSeo.keywords    || (blog ? blog.tag   : ""),
-    canonical:      postSeo.canonical   || (blog ? `https://trivoxatechnologies.in/blogs/${toSlug(blog.title)}` : ""),
-    ogTitle:        postSeo.ogTitle     || (blog ? blog.title : ""),
-    ogDescription:  postSeo.ogDescription || (blog ? blog.desc : ""),
-    ogImage:        postSeo.ogImage     || (blog ? blog.img   : ""),
+    ...data.seo,
+    title: blog?.seo?.title || blog?.title || "Learning Resources | Trivoxa Technologies",
+    description: blog?.seo?.description || blog?.desc || "",
+    keywords: blog?.seo?.keywords || blog?.tag || "",
+    canonical: blog?.seo?.canonical || (blog ? `https://trivoxatechnologies.in/blogs/${toSlug(blog.title)}` : ""),
+    ogTitle: blog?.seo?.ogTitle || blog?.title || "",
+    ogDescription: blog?.seo?.ogDescription || blog?.desc || "",
+    ogImage: blog?.seo?.ogImage || blog?.img || "",
   });
+
   useSchema(blog ? [
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": blog.title,
-      "description": postSeo.description || blog.desc,
-      "image": postSeo.ogImage || blog.img,
+      "description": blog.seo?.description || blog.desc,
+      "image": blog.seo?.ogImage || blog.img,
       "datePublished": blog.date,
-      "author": { "@type": "Person", "name": blog.author, "image": blog.avatar },
-      "publisher": { "@type": "Organization", "name": "Trivoxa Technologies", "url": "https://trivoxatech.com" },
-      "url": postSeo.canonical || `https://trivoxatechnologies.in/blogs/${toSlug(blog.title)}`,
+      "author": { "@type": "Organization", "name": "Trivoxa Technologies" },
+      "publisher": { "@type": "Organization", "name": "Trivoxa Technologies", "url": "https://trivoxatechnologies.in" },
+      "url": blog.seo?.canonical || `https://trivoxatechnologies.in/blogs/${toSlug(blog.title)}`,
       "articleBody": blog.content,
-      "keywords": postSeo.keywords || blog.tag,
-      "timeRequired": blog.read
+      "keywords": blog.seo?.keywords || blog.tag,
+      "timeRequired": blog.read,
     },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://trivoxatech.com" },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://trivoxatech.com/blogs" },
-        { "@type": "ListItem", "position": 3, "name": blog.title, "item": postSeo.canonical || `https://trivoxatechnologies.in/blogs/${toSlug(blog.title)}` }
-      ]
-    }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://trivoxatechnologies.in" },
+        { "@type": "ListItem", "position": 2, "name": "Learning Resources", "item": "https://trivoxatechnologies.in/blogs" },
+        { "@type": "ListItem", "position": 3, "name": blog.title, "item": blog.seo?.canonical || `https://trivoxatechnologies.in/blogs/${toSlug(blog.title)}` },
+      ],
+    },
   ] : []);
 
-  const [showEnroll, setShowEnroll] = useState(false);
+  useEffect(() => {
+    if (!blog) return;
+    window.scrollTo(0, 0);
+  }, [blog]);
 
   if (!blog) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50">
-        <p className="text-2xl font-bold text-gray-700">{d.notFound.heading}</p>
-        <button onClick={() => navigate("/blogs")} className="mt-4 text-indigo-600 font-semibold hover:underline">
-          {d.notFound.backBtn}
-        </button>
-      </div>
+      <main className="flex min-h-[60vh] flex-col items-center justify-center bg-slate-50 px-4 text-center">
+        <h1 className="text-2xl font-bold text-slate-900">Article not found</h1>
+        <p className="mt-2 text-slate-600">This learning resource may have been moved or removed.</p>
+        <Link to="/blogs" className="mt-5 font-semibold text-indigo-700 hover:underline">Back to Learning Resources</Link>
+      </main>
     );
   }
 
-  const related = blogs.filter((b) => b.id !== blog.id).slice(0, 3);
+  const related = blogs
+    .filter((post) => post.id !== blog.id)
+    .sort((a, b) => Number(b.subtitle === blog.subtitle) - Number(a.subtitle === blog.subtitle))
+    .slice(0, 3);
+  const course = getRecommendedCourse(blog);
+  const coursePath = course.slug ? `/courses/${course.slug}` : "/courses";
+  const takeaways = headings.slice(0, 3);
 
   return (
-    <div className="bg-gray-50 min-h-screen">
-      <StickyBack />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="grid lg:grid-cols-3 gap-8">
+    <div className="min-h-screen bg-white">
+      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        <nav aria-label="Breadcrumb" className="mb-7 text-sm text-slate-500">
+          <Link to="/" className="hover:text-indigo-700">Home</Link>
+          <span className="mx-2" aria-hidden="true">/</span>
+          <Link to="/blogs" className="hover:text-indigo-700">Learning Resources</Link>
+          <span className="mx-2" aria-hidden="true">/</span>
+          <span className="text-slate-700" aria-current="page">{blog.title}</span>
+        </nav>
 
-          {/* LEFT - MAIN CONTENT */}
-          <div className="lg:col-span-2">
-
-            {/* HEADER */}
-            <div className="mb-6">
-              <div className="flex items-center gap-3 mb-3">
-                <span className="bg-indigo-100 text-indigo-600 px-3 py-1 rounded-full text-xs font-semibold">{blog.tag}</span>
-                <span className="text-gray-400 text-xs">⏱ {blog.read}</span>
-                <span className="text-gray-400 text-xs">{blog.date}</span>
-              </div>
-              <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight">{blog.title}</h1>
-              <p className="text-gray-500 mt-3 text-base leading-relaxed">{blog.desc}</p>
-            </div>
-
-            {/* AUTHOR */}
-            <div className="flex items-center gap-3 mb-8 pb-6 border-b">
-              <img src={blog.avatar} alt={blog.author} className="w-11 h-11 rounded-full object-cover" />
-              <div>
-                <p className="text-sm font-semibold text-gray-800">{blog.author}</p>
-                <p className="text-xs text-gray-400">{d.authorLabel}</p>
-              </div>
-            </div>
-
-            {/* HERO IMAGE */}
-            <img src={blog.img} alt={blog.title} className="w-full h-72 md:h-96 object-cover rounded-2xl mb-10" />
-
-            {/* CONTENT */}
-            <div className="prose prose-indigo max-w-none text-gray-700 leading-relaxed space-y-4">
-              {blog.content.split("\n\n").map((para, i) => {
-                if (para.startsWith("**") && para.endsWith("**")) {
-                  return <h3 key={i} className="text-lg font-bold text-gray-900 mt-6">{para.replace(/\*\*/g, "")}</h3>;
-                }
-                if (para.startsWith("**")) {
-                  const parts = para.split(/\*\*(.*?)\*\*/g);
-                  return (
-                    <p key={i} className="text-gray-700">
-                      {parts.map((part, j) => j % 2 === 1 ? <strong key={j}>{part}</strong> : part)}
-                    </p>
-                  );
-                }
-                if (para.startsWith("*") && para.includes("*")) {
-                  return <p key={i} className="text-gray-700 italic">{para.replace(/\*/g, "")}</p>;
-                }
-                return <p key={i} className="text-gray-600 text-base leading-relaxed">{para}</p>;
-              })}
-            </div>
-
-            {/* ENROLL CTA BANNER */}
-            <div className="my-10 bg-gradient-to-r from-indigo-600 to-indigo-600 rounded-2xl p-8 text-white flex flex-col sm:flex-row items-center justify-between gap-6">
-              <div>
-                <h3 className="text-xl font-bold">Ready to master {blog.tag}?</h3>
-                <p className="text-indigo-100 text-sm mt-1">Join thousands of students learning in-demand tech skills at Trivoxa Technologies.</p>
-              </div>
-              <button onClick={() => setShowEnroll(true)} className="shrink-0 bg-white text-indigo-600 font-semibold px-6 py-3 rounded-xl hover:bg-indigo-50 transition text-sm">
-                Enroll Now →
-              </button>
-            </div>
-
-            {/* RELATED */}
-            <div className="mt-14 pt-8 border-t">
-              <h2 className="text-xl font-bold text-gray-900 mb-6">{d.relatedHeading}</h2>
-              <div className="grid sm:grid-cols-3 gap-5">
-                {related.map((b) => (
-                  <div key={b.id} onClick={() => navigate(`/blogs/${toSlug(b.title)}`)}
-                    className="bg-white border rounded-2xl overflow-hidden hover:shadow-md transition cursor-pointer">
-                    <img src={b.img} alt={b.title} className="w-full h-36 object-cover" />
-                    <div className="p-4">
-                      <span className="bg-indigo-100 text-indigo-600 px-2 py-0.5 rounded-full text-xs font-semibold">{b.tag}</span>
-                      <p className="font-semibold text-sm text-gray-900 mt-2 leading-snug line-clamp-2">{b.title}</p>
-                      <p className="text-xs text-gray-400 mt-1">{b.date}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
+        <header className="mx-auto max-w-3xl">
+          <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">{blog.subtitle || blog.tag}</p>
+          <h1 className="mt-3 text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl">{blog.title}</h1>
+          <p className="mt-4 text-lg leading-relaxed text-slate-600">{blog.desc}</p>
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-500">
+            {blog.date && <time>{blog.date}</time>}
+            {blog.read && <span>{blog.read}</span>}
           </div>
+        </header>
 
-          {/* RIGHT - SEND MESSAGE FORM */}
-          <div className="lg:col-span-1">
-            <div className="sticky top-24 bg-white border rounded-2xl p-6 shadow-sm">
-              <h3 className="text-xl font-bold text-gray-900 mb-1">Send us a Message</h3>
-              <p className="text-sm text-gray-500 mb-6">Have a question or want to know more? We'll get back to you within 24 hours.</p>
-              <ContactForm />
+        {blog.img && (
+          <img
+            src={blog.img}
+            alt={blog.alt || blog.title}
+            className="mt-8 aspect-[16/9] w-full rounded-2xl bg-slate-100 object-cover"
+          />
+        )}
+
+        <div className="mx-auto mt-9 max-w-3xl">
+          <p className="mb-7 text-lg font-medium leading-relaxed text-slate-800">{blog.desc}</p>
+          {headings.length >= 3 && (
+            <nav aria-label="Table of contents" className="mb-9 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <h2 className="font-bold text-slate-900">In this article</h2>
+              <ol className="mt-3 list-inside list-decimal space-y-2 text-sm text-indigo-700">
+                {headings.map(({ id, title }) => <li key={id}><a href={`#${id}`} className="hover:underline">{title}</a></li>)}
+              </ol>
+            </nav>
+          )}
+          {content
+            ? <ArticleContent content={content} headings={headings} />
+            : <p className="text-base leading-8 text-slate-700">{blog.desc}</p>}
+
+          {takeaways.length > 0 && (
+            <aside className="mt-8 rounded-2xl border border-indigo-100 bg-indigo-50 p-5">
+              <h2 className="font-bold text-slate-900">Key takeaways</h2>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
+                {takeaways.map(({ title, id }) => <li key={id}>{title}</li>)}
+              </ul>
+            </aside>
+          )}
+
+          <section className="mt-10 rounded-2xl bg-slate-900 p-6 text-white sm:p-8">
+            <p className="text-sm font-semibold uppercase tracking-wide text-indigo-200">Keep building your skills</p>
+            <h2 className="mt-2 text-2xl font-bold">Learn {course.title} with practical guidance</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-200">
+              Explore structured training and hands-on learning paths from Trivoxa Technologies.
+            </p>
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+              <Link to={coursePath} className="rounded-lg bg-orange-700 px-5 py-3 text-center text-sm font-semibold text-white hover:bg-orange-800">View Course</Link>
+              <button type="button" onClick={() => setShowEnroll(true)} className="rounded-lg border border-white/60 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">Book Free Demo</button>
             </div>
-          </div>
-
+          </section>
         </div>
-      </div>
+
+        {related.length > 0 && (
+          <section className="mt-14 border-t border-slate-200 pt-8">
+            <h2 className="text-2xl font-bold text-slate-900">{data.relatedHeading || "Related Learning Resources"}</h2>
+            <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
+              {related.map((post) => (
+                <article key={post.id} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                  <Link to={`/blogs/${toSlug(post.title)}`} className="block aspect-[16/10] bg-slate-100">
+                    <img src={post.img} alt={post.alt || post.title} loading="lazy" className="h-full w-full object-cover" />
+                  </Link>
+                  <div className="p-4">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-indigo-700">{post.subtitle || post.tag}</p>
+                    <Link to={`/blogs/${toSlug(post.title)}`} className="mt-2 block font-semibold leading-snug text-slate-900 hover:text-indigo-700">{post.title}</Link>
+                    <p className="mt-2 line-clamp-2 text-sm text-slate-600">{post.desc}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+      </main>
       <Footer />
-      {showEnroll && <EnrollForm courseName={blog.tag} onClose={() => setShowEnroll(false)} />}
+      {showEnroll && <EnrollForm courseName={course.title} onClose={() => setShowEnroll(false)} />}
     </div>
   );
 }

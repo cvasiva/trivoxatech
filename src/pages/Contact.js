@@ -521,8 +521,8 @@ function ContactFAQs() {
 function BottomCTA() {
   const navigate = useNavigate();
   return (
-    <section className="bg-gradient-to-r from-indigo-950 to-indigo-900 px-4 py-12 text-white sm:px-6 lg:px-16">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+    <section className="bg-gradient-to-r from-indigo-950 to-indigo-900 py-8 text-white sm:py-12 lg:py-16">
+      <div className="page-container flex flex-col md:flex-row justify-between items-center gap-6">
         <div>
           <h2 className="text-2xl sm:text-3xl font-bold">Not sure which course to choose?</h2>
           <p className="mt-2 text-sm text-indigo-100">Talk with our team about your background, interests and learning goals.</p>
@@ -552,7 +552,7 @@ export default function ContactPage() {
       "@context": "https://schema.org",
       "@type": "EducationalOrganization",
       "name": "Trivoxa Technologies",
-      "url": "https://www.trivoxatechnologies.in",
+      "url": "https://trivoxatechnologies.in",
       "description": d.hero.paragraph,
       "address": {
         "@type": "PostalAddress",
@@ -572,15 +572,15 @@ export default function ContactPage() {
       "@context": "https://schema.org",
       "@type": "ContactPage",
       "name": "Contact Trivoxa Technologies",
-      "url": "https://www.trivoxatechnologies.in/contact",
+      "url": "https://trivoxatechnologies.in/contact",
       "description": d.hero.paragraph
     },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.trivoxatechnologies.in" },
-        { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://www.trivoxatechnologies.in/contact" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://trivoxatechnologies.in" },
+        { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://trivoxatechnologies.in/contact" }
       ]
     }
   ]);

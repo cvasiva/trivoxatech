@@ -4,13 +4,23 @@ const DEFAULT = {
   title: "Trivoxa Technologies | IT Training & Cloud Services",
   description: "Master in-demand tech skills with Trivoxa Technologies. Industry-led courses in Full Stack, UI/UX, Cloud and more. 98% placement rate.",
   keywords: "IT training, web development, cloud computing, UI/UX design, digital marketing, Trivoxa",
-  ogImage: "https://trivoxatechnologis.vercel.app/logo512.png",
-  canonical: "https://trivoxatechnologis.vercel.app",
+  ogImage: "https://trivoxatechnologies.in/trivoxalogo.png",
+  canonical: "https://trivoxatechnologies.in/",
 };
 
 function setMeta(selector, attr, value) {
   let el = document.querySelector(selector);
   if (el) el.setAttribute(attr, value);
+}
+
+function ensureMeta(attr, key, value) {
+  let el = document.querySelector(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement("meta");
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute("content", value);
 }
 
 export default function usePageMeta(seo = {}) {
@@ -27,6 +37,19 @@ export default function usePageMeta(seo = {}) {
     setMeta('meta[name="title"]',           "content", title);
     setMeta('meta[name="description"]',     "content", description);
     setMeta('meta[name="keywords"]',        "content", keywords);
+    ensureMeta("name", "robots", window.location.pathname.startsWith("/admin") ? "noindex, nofollow" : "index, follow");
+    ensureMeta("name", "twitter:card", "summary_large_image");
+    ensureMeta("name", "twitter:url", canonical);
+    ensureMeta("name", "twitter:title", ogTitle);
+    ensureMeta("name", "twitter:description", ogDescription);
+    ensureMeta("name", "twitter:image", ogImage);
+    ensureMeta("name", "twitter:image:alt", `${ogTitle} logo`);
+    ensureMeta("property", "og:type", "website");
+    ensureMeta("property", "og:url", canonical);
+    ensureMeta("property", "og:title", ogTitle);
+    ensureMeta("property", "og:description", ogDescription);
+    ensureMeta("property", "og:image", ogImage);
+    ensureMeta("property", "og:site_name", "Trivoxa Technologies");
     setMeta('meta[property="og:title"]',    "content", ogTitle);
     setMeta('meta[property="og:description"]', "content", ogDescription);
     setMeta('meta[property="og:image"]',    "content", ogImage);

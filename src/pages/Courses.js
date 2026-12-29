@@ -25,6 +25,32 @@ function Hero({ d }) {
   );
 }
 
+function CourseAreasSection() {
+  const areas = [
+    ["Full Stack Development Courses", "Learn to develop complete web applications with MERN Stack, MEAN Stack, Java Full Stack and Python Full Stack training. Master frontend development, backend programming, REST APIs, databases, authentication and application deployment."],
+    ["Frontend Development Courses", "Build responsive and interactive web applications using Angular, React JS, JavaScript, TypeScript, HTML and CSS. Develop practical skills through reusable components, API integration and modern frontend development practices."],
+    ["Artificial Intelligence and Data Engineering Courses", "Explore modern AI and data technologies through Generative AI, Agentic AI, Snowflake and Databricks training. Learn AI application development, data processing, intelligent automation and practical enterprise use cases."],
+    ["Cloud Computing and DevOps Courses", "Develop cloud infrastructure and deployment skills through AWS Cloud, DevOps and Site Reliability Engineering training. Learn Docker, Kubernetes, CI/CD pipelines, infrastructure automation and cloud management."],
+    ["Software Testing and Automation Courses", "Build practical software quality assurance skills with Playwright automation testing. Learn TypeScript, browser automation, API testing, Page Object Model, test fixtures and continuous integration."],
+  ];
+
+  return (
+    <section className="bg-white py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="text-2xl font-bold text-gray-900">Explore Our Industry-Relevant Courses</h2>
+        <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {areas.map(([title, paragraph]) => (
+            <article key={title} className="rounded-xl border border-gray-200 p-5">
+              <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+              <p className="mt-3 text-sm leading-6 text-gray-600">{paragraph}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function CoursesSection({ d, allCourses }) {
   const navigate = useNavigate();
 
@@ -32,7 +58,7 @@ function CoursesSection({ d, allCourses }) {
     <section className="bg-[#f8f9fc] py-8 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {allCourses.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 mb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-10">
             {allCourses.map((course) => (
                   <article key={course.id} onClick={() => navigate(`/courses/${course.slug}`)}
                     onKeyDown={(event) => {
@@ -95,13 +121,20 @@ export default function CoursesPage() {
   const d = usePageData("coursesData", staticD);
   const courseDataLive = usePageData("courseData", staticCourseData);
   const allCourses = buildCourseCatalog(courseDataLive?.courses || staticCourseData.courses);
-  usePageMeta(d.seo || {});
+  usePageMeta({
+    title: "IT Training Courses in Bangalore | Trivoxa Technologies",
+    description: "Explore IT training courses at Trivoxa Technologies in Bangalore. Learn Full Stack, AI, AWS, DevOps, Playwright, ServiceNow and more with practical projects.",
+    keywords: "IT courses in Bangalore, software training courses, professional IT training, MERN stack course, MEAN stack course, Python full stack course, Java full stack course, Angular course, React JS course, UI UX design course, Playwright automation testing, AWS cloud training, DevOps training, ServiceNow training, Generative AI course, Agentic AI course, Snowflake training, Databricks training, digital marketing course, online IT training, classroom IT training, Trivoxa Technologies",
+    ogTitle: "IT Training Courses in Bangalore | Trivoxa Technologies",
+    ogDescription: "Explore industry-relevant IT courses with expert-led training, practical projects and career guidance.",
+    canonical: "https://trivoxatechnologies.in/courses",
+  });
   useSchema([
     {
       "@context": "https://schema.org",
       "@type": "EducationalOrganization",
       "name": "Trivoxa Technologies",
-      "url": "https://trivoxatech.com",
+      "url": "https://trivoxatechnologies.in",
       "description": d.hero.paragraph,
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -129,11 +162,20 @@ export default function CoursesPage() {
         "name": c.title,
         "url": `https://trivoxatechnologies.in/courses/${c.slug || toCourseSlug(c.title)}`
       }))
-    }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://trivoxatechnologies.in" },
+        { "@type": "ListItem", "position": 2, "name": "Courses", "item": "https://trivoxatechnologies.in/courses" }
+      ]
+    },
   ]);
   return (
     <div>
       <Hero d={d} />
+      <CourseAreasSection />
       <CoursesSection d={d} allCourses={allCourses} />
       <CTA d={d} />
       <Footer />

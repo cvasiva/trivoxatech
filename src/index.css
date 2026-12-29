@@ -26,12 +26,12 @@
 @layer components {
   /* Consistent page container used across all pages */
   .page-container {
-    @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply w-full max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-8 xl:px-16;
   }
 
   /* Section vertical spacing */
   .section-pad {
-    @apply py-12 sm:py-16 lg:py-20;
+    @apply py-8 sm:py-12 lg:py-16 xl:py-20;
   }
 
   /* Admin layout fix — prevent content overflow under sidebar */

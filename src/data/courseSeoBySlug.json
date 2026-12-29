@@ -1,0 +1,116 @@
+{
+  "mern-full-stack-course-training": {
+    "title": "MERN Stack Training in Bangalore | Trivoxa Technologies",
+    "description": "Train in MERN stack development in Bangalore. Build full-stack apps with MongoDB, Express, React and Node.js through guided projects and hands-on practice.",
+    "keywords": "MERN stack course, MERN stack training in Bangalore, MERN full stack developer course, React Node.js training, MongoDB training, Express.js training, full stack JavaScript course",
+    "h1": "MERN Stack Developer Training in Bangalore"
+  },
+  "mean-full-stack-course-training": {
+    "title": "MEAN Stack Training in Bangalore | Trivoxa Technologies",
+    "description": "Learn MongoDB, Express, Angular and Node.js in Bangalore. Build full-stack applications and REST APIs through practical MEAN stack projects.",
+    "keywords": "MEAN stack course, MEAN stack training in Bangalore, Angular Node.js course, MongoDB Express Angular training",
+    "h1": "MEAN Stack Developer Training in Bangalore"
+  },
+  "python-full-stack-developer-course-training": {
+    "title": "Python Full Stack Training in Bangalore | Trivoxa Technologies",
+    "description": "Learn Python, Django, FastAPI, React and SQL in Bangalore. Build full-stack applications and explore AI features through guided projects.",
+    "keywords": "Python full stack course, Python full stack training in Bangalore, Django React training, Python developer course",
+    "h1": "Python Full Stack Developer Training in Bangalore"
+  },
+  "java-full-stack-developer-course-training": {
+    "title": "Java Full Stack Training in Bangalore | Trivoxa Technologies",
+    "description": "Learn Java, Spring Boot, REST APIs, React and SQL in Bangalore. Build and deploy full-stack applications through hands-on projects.",
+    "keywords": "Java full stack course, Java full stack training in Bangalore, Spring Boot React course, Java developer training",
+    "h1": "Java Full Stack Developer Training in Bangalore"
+  },
+  "angular-course-training": {
+    "title": "Angular Training in Bangalore | Trivoxa Technologies",
+    "description": "Learn Angular, TypeScript, RxJS, routing, forms and API integration in Bangalore through practical exercises and application projects.",
+    "keywords": "Angular course, Angular training in Bangalore, Angular TypeScript course, Angular developer training",
+    "h1": "Angular Developer Training in Bangalore"
+  },
+  "react-js-course-training": {
+    "title": "React JS Training in Bangalore | Trivoxa Technologies",
+    "description": "Learn React, Hooks, Redux and Next.js in Bangalore. Build responsive web interfaces with practical projects and expert guidance.",
+    "keywords": "React JS course, React JS training in Bangalore, React Hooks course, Redux Next.js training",
+    "h1": "React JS Developer Training in Bangalore"
+  },
+  "ui-ux-design-course-training": {
+    "title": "UI UX Design Course in Bangalore | Trivoxa Technologies",
+    "description": "Learn UI/UX design, Figma, user research, wireframing and prototyping in Bangalore through practical design assignments.",
+    "keywords": "UI UX design course, UI UX training in Bangalore, Figma course, UX prototyping training",
+    "h1": "UI/UX Design Training in Bangalore"
+  },
+  "playwright-automation-testing-course-training": {
+    "title": "Playwright Testing in Bangalore | Trivoxa Technologies",
+    "description": "Learn Playwright, TypeScript, API testing, fixtures and CI/CD in Bangalore. Build maintainable test automation through hands-on practice.",
+    "keywords": "Playwright course, Playwright automation testing training, TypeScript API testing, test automation course",
+    "h1": "Playwright Automation Testing Training in Bangalore"
+  },
+  "aws-cloud-computing-course-training": {
+    "title": "AWS Cloud Training in Bangalore | Trivoxa Technologies",
+    "description": "Learn AWS services including EC2, S3, IAM and networking in Bangalore with hands-on cloud labs and deployment practice.",
+    "keywords": "AWS cloud training, AWS course in Bangalore, Amazon Web Services training, AWS certification course",
+    "h1": "AWS Cloud Computing Training in Bangalore"
+  },
+  "devops-sre-course-training": {
+    "title": "DevOps and SRE Training in Bangalore | Trivoxa Technologies",
+    "description": "Learn Docker, Kubernetes, Jenkins, Terraform, CI/CD and reliability practices in Bangalore through practical DevOps projects.",
+    "keywords": "DevOps training, SRE course, Docker Kubernetes Jenkins training, CI/CD course Bangalore",
+    "h1": "DevOps and SRE Training in Bangalore"
+  },
+  "servicenow-developer-course-training": {
+    "title": "ServiceNow Training in Bangalore | Trivoxa Technologies",
+    "description": "Learn ServiceNow ITSM, CMDB, scripting, workflows and integrations in Bangalore through hands-on platform development exercises.",
+    "keywords": "ServiceNow training, ServiceNow course in Bangalore, ServiceNow ITSM course, CMDB scripting training",
+    "h1": "ServiceNow Developer Training in Bangalore"
+  },
+  "digital-marketing-course-training": {
+    "title": "Digital Marketing Course in Bangalore | Trivoxa Technologies",
+    "description": "Learn SEO, Google Ads, social media, content marketing and analytics in Bangalore, with practical campaign planning and reporting.",
+    "keywords": "digital marketing course, AI digital marketing training, SEO Google Ads course Bangalore",
+    "h1": "Digital Marketing Training in Bangalore"
+  },
+  "generative-ai-genai-course-training": {
+    "title": "Generative AI Training in Bangalore | Trivoxa Technologies",
+    "description": "Learn LLMs, prompt engineering, LangChain, vector databases and RAG in Bangalore by building practical Generative AI applications.",
+    "keywords": "Generative AI course, GenAI training in Bangalore, LLM prompt engineering LangChain course",
+    "h1": "Generative AI Training in Bangalore"
+  },
+  "agentic-ai-course-training": {
+    "title": "Agentic AI Training in Bangalore | Trivoxa Technologies",
+    "description": "Build AI agents with tool integration, workflows, memory and automation in Bangalore through practical, guided projects.",
+    "keywords": "Agentic AI course, AI agent training in Bangalore, LangGraph AI automation course",
+    "h1": "Agentic AI Training in Bangalore"
+  },
+  "snowflake-data-engineering-course-training": {
+    "title": "Snowflake Training in Bangalore | Trivoxa Technologies",
+    "description": "Learn Snowflake SQL, cloud data warehousing, pipelines and performance optimization in Bangalore through hands-on exercises.",
+    "keywords": "Snowflake training, Snowflake course in Bangalore, cloud data warehousing SQL training",
+    "h1": "Snowflake Data Engineering Training in Bangalore"
+  },
+  "databricks-data-engineering-course-training": {
+    "title": "Databricks Training in Bangalore | Trivoxa Technologies",
+    "description": "Learn Apache Spark, PySpark, Delta Lake and Databricks workflows in Bangalore by building practical data engineering pipelines.",
+    "keywords": "Databricks training, Apache Spark PySpark course, Delta Lake data engineering training",
+    "h1": "Databricks Data Engineering Training in Bangalore"
+  },
+  "digital-marketing-ai-course-training": {
+    "title": "AI Digital Marketing in Bangalore | Trivoxa Technologies",
+    "description": "Combine SEO, paid media, social campaigns and analytics with responsible AI tools in this practical Bangalore marketing course.",
+    "keywords": "digital marketing AI course, AI marketing tools training, SEO Google Ads course Bangalore",
+    "h1": "AI-Powered Digital Marketing Training in Bangalore"
+  },
+  "python-full-stack-ai-course-training": {
+    "title": "Python Full Stack AI in Bangalore | Trivoxa Technologies",
+    "description": "Build Python and Django applications, REST APIs and AI-enabled projects in Bangalore through hands-on full-stack training.",
+    "keywords": "Python full stack AI course, Python AI training in Bangalore, Django full stack course, Python LLM application training",
+    "h1": "Python Full Stack and AI Training in Bangalore"
+  },
+  "java-full-stack-ai-course-training": {
+    "title": "Java Full Stack AI in Bangalore | Trivoxa Technologies",
+    "description": "Build Java, Spring Boot and React applications with AI features in Bangalore through practical full-stack projects.",
+    "keywords": "Java full stack AI course, Java AI training in Bangalore, Spring Boot AI course, Java LLM application training",
+    "h1": "Java Full Stack and AI Training in Bangalore"
+  }
+}

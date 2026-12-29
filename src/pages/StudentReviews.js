@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { FaStar, FaUserCircle } from "react-icons/fa";
 import Footer from "../components/Footer";
+import staticRouteSeo from "../data/staticRouteSeo.json";
 import usePageMeta from "../hooks/usePageMeta";
 
 const reviews = [
@@ -23,27 +24,24 @@ const reviews = [
 ];
 
 export default function StudentReviewsPage() {
-  usePageMeta({
-    title: "Student Reviews | Trivoxa Technologies",
-    description: "Read genuine learner feedback about Trivoxa training and practical learning.",
-  });
+  usePageMeta(staticRouteSeo["/student-reviews"]);
   const reviewSlots = Array.from({ length: 30 }, (_, index) => index + 1);
 
   return (
     <main>
-      <section className="bg-gradient-to-br from-indigo-50 via-white to-slate-50 py-14 sm:py-20">
+      <section className="bg-gradient-to-br from-indigo-50 via-white to-slate-50 py-10 sm:py-12 lg:py-14 xl:py-16">
         <div className="page-container max-w-4xl text-center">
           <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-600">Learner Feedback</p>
-          <h1 className="mt-3 text-4xl font-extrabold text-slate-950 sm:text-5xl">Student Reviews and Feedback</h1>
+          <h1 className="mt-3 text-[32px] font-extrabold leading-tight text-slate-950 sm:text-5xl">Student Reviews and Feedback</h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600">
             Hear directly from learners about their training experience, mentors, practical projects and career assistance.
           </p>
         </div>
       </section>
 
-      <section className="section-pad bg-white">
+      <section className="bg-white pb-16 pt-10 sm:pb-16 sm:pt-12 lg:pb-20 lg:pt-14">
         <div className="page-container">
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {reviews.map((review) => (
               <article key={review.name} className="rounded-2xl border border-slate-200 p-6 shadow-sm">
                 <div className="flex gap-1 text-amber-400" aria-label="Student rating">

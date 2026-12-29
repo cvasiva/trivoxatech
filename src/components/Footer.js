@@ -64,9 +64,9 @@ const Footer = () => {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-6 text-xs sm:text-sm text-gray-400">
             <p>© {new Date().getFullYear()} Trivoxa Technologies. All rights reserved.</p>
             <div className="flex gap-4 sm:gap-6">
-              <a href="https://trivoxatech.com/privacy" className="hover:text-indigo-400 transition">Privacy Policy</a>
-              <a href="https://trivoxatech.com/terms" className="hover:text-indigo-400 transition">Terms of Service</a>
-              <a href="https://trivoxatech.com/cookies" className="hover:text-indigo-400 transition">Cookie Policy</a>
+              <a href="https://trivoxatechnologies.in/privacy" className="hover:text-indigo-400 transition">Privacy Policy</a>
+              <a href="https://trivoxatechnologies.in/terms" className="hover:text-indigo-400 transition">Terms of Service</a>
+              <a href="https://trivoxatechnologies.in/cookies" className="hover:text-indigo-400 transition">Cookie Policy</a>
               <Link to="/sitemap" className="hover:text-indigo-400 transition">Sitemap</Link>
             </div>
           </div>

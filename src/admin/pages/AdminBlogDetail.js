@@ -18,7 +18,7 @@ function PostSeoSection({ post, onChange }) {
           <Input value={seo.slug || ""} onChange={(v) => upd("slug", v)} placeholder="/blogs/post-slug" />
         </Field>
         <Field label="Canonical URL" hint="Full canonical URL for this post">
-          <Input value={seo.canonical || ""} onChange={(v) => upd("canonical", v)} placeholder="https://trivoxatech.com/blogs/0" />
+          <Input value={seo.canonical || ""} onChange={(v) => upd("canonical", v)} placeholder="https://trivoxatechnologies.in/blogs/0" />
         </Field>
       </Grid2>
 

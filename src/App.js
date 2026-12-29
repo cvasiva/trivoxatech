@@ -51,6 +51,8 @@ function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
     if (!pathname.startsWith('/portfolio/')) window.scrollTo(0, 0);
+    const robots = document.querySelector('meta[name="robots"]');
+    if (robots) robots.setAttribute("content", pathname.startsWith('/admin') ? "noindex, nofollow" : "index, follow");
   }, [pathname]);
   return null;
 }

@@ -1,9 +1,9 @@
 {
   "hero": {
     "eyebrow": "All Courses",
-    "heading": "Advance Your Career with",
-    "highlight": "Industry-Led Training",
-    "paragraph": "Choose from 12+ expert-designed courses in web development, design, cloud, and more.",
+    "heading": "Professional IT Training",
+    "highlight": "Courses in Bangalore",
+    "paragraph": "Build your technology career with Trivoxa Technologies. Explore industry-relevant IT training courses designed for students, freshers, working professionals and career switchers. Learn through expert-led sessions, hands-on projects and structured career guidance.",
     "searchPlaceholder": "Search courses..."
   },
   "filters": {
@@ -23,16 +23,16 @@
   },
   "empty": "No courses match your search. Try different filters.",
   "seo": {
-    "h1": "Advance Your Career with Industry-Led Training",
+    "h1": "Professional IT Training Courses in Bangalore",
     "pageUrl": "/courses",
     "altTags": {},
-    "title": "IT Courses & Certifications | Trivoxa Technologies",
-    "description": "Browse 12+ expert-designed courses in web development, UI/UX, cloud, data science and more. Enroll today and advance your career.",
-    "keywords": "IT courses, web development training, cloud certification, UI/UX course, data science",
-    "ogTitle": "IT Courses & Certifications | Trivoxa",
-    "ogDescription": "Industry-led programs built for real-world outcomes. 98% placement rate.",
+    "title": "IT Training Courses in Bangalore | Trivoxa Technologies",
+    "description": "Explore IT training courses at Trivoxa Technologies in Bangalore. Learn Full Stack, AI, AWS, DevOps, Playwright, ServiceNow and more with practical projects.",
+    "keywords": "IT courses in Bangalore, software training courses, professional IT training, MERN stack course, MEAN stack course, Python full stack course, Java full stack course, Angular course, React JS course, UI UX design course, Playwright automation testing, AWS cloud training, DevOps training, ServiceNow training, Generative AI course, Agentic AI course, Snowflake training, Databricks training, digital marketing course, online IT training, classroom IT training, Trivoxa Technologies",
+    "ogTitle": "IT Training Courses in Bangalore | Trivoxa Technologies",
+    "ogDescription": "Explore industry-relevant IT courses with expert-led training, practical projects and career guidance.",
     "ogImage": "",
-    "canonical": "https://trivoxatech.com/courses"
+    "canonical": "https://trivoxatechnologies.in/courses"
   },
   "certificate": {
     "heading": "React JS Course\nTraining Certification",

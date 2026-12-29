@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import {
   FaChevronDown, FaCheck, FaClock, FaDownload, FaLaptop,
@@ -20,6 +20,7 @@ import { buildCourseCatalog, toCourseSlug } from "../utils/courseCatalog";
 import useSchema from "../hooks/useSchema";
 import usePageData from "../hooks/usePageData";
 import usePageMeta from "../hooks/usePageMeta";
+import { getCourseSeo } from "../utils/courseSeo";
 
 const toolIcons = {
   Angular: SiAngular, TypeScript: SiTypescript, React: SiReact, "React.js": SiReact,
@@ -32,7 +33,14 @@ const toolIcons = {
 };
 
 function scrollToSection(id) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const section = document.getElementById(id);
+  if (!section) return;
+  const header = document.querySelector("header");
+  const nav = document.querySelector('nav[aria-label="Course sections"]');
+  const headerOffset = header?.getBoundingClientRect().height || 64;
+  const navOffset = nav?.getBoundingClientRect().height || 48;
+  const top = section.getBoundingClientRect().top + window.scrollY - headerOffset - navOffset;
+  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
 }
 
 function downloadSyllabus(course) {
@@ -73,7 +81,7 @@ function CourseHero({ course, onEnroll, onDemo }) {
               {course.category || course.subtitle}
             </span>
             <h1 className="mt-5 max-w-3xl text-4xl font-black leading-[1.08] tracking-tight text-[#111827] sm:text-5xl lg:text-6xl">
-              {course.title}
+              {getCourseSeo(course)?.h1 || course.title}
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
               {course.longDesc || course.desc}
@@ -125,6 +133,7 @@ function CourseHero({ course, onEnroll, onDemo }) {
 
 function SectionNavigation({ course }) {
   const [active, setActive] = useState("overview");
+  const navRef = useRef(null);
   const items = useMemo(() => [
     ["overview", "Overview"], ["curriculum", "Curriculum"], ["projects", "Projects"],
     ["batches", "Batches"], ["career", "Career"], ["trainer", "Trainer"],
@@ -144,12 +153,22 @@ function SectionNavigation({ course }) {
     return () => observer.disconnect();
   }, [items]);
 
+  useEffect(() => {
+    const nav = navRef.current;
+    const activeButton = nav?.querySelector(`[data-section-id="${active}"]`);
+    if (!nav || !activeButton) return;
+    const navRect = nav.getBoundingClientRect();
+    const buttonRect = activeButton.getBoundingClientRect();
+    const left = nav.scrollLeft + buttonRect.left - navRect.left - (nav.clientWidth - buttonRect.width) / 2;
+    nav.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+  }, [active]);
+
   return (
     <nav aria-label="Course sections" className="sticky top-[72px] z-40 border-y border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:px-8 lg:px-16">
+      <div ref={navRef} className="mx-auto flex max-w-7xl overflow-x-auto px-2 sm:px-8 lg:px-16 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map(([id, label]) => (
-          <button key={id} type="button" onClick={() => scrollToSection(id)}
-            className={`shrink-0 border-b-2 px-4 py-3.5 text-xs font-bold transition sm:text-sm ${
+          <button key={id} data-section-id={id} type="button" onClick={() => { setActive(id); scrollToSection(id); }}
+            className={`shrink-0 whitespace-nowrap border-b-2 px-4 py-3 text-xs font-bold transition sm:py-3.5 sm:text-sm ${
               active === id ? "border-indigo-600 text-indigo-700" : "border-transparent text-slate-500 hover:text-indigo-700"
             }`}>{label}</button>
         ))}
@@ -544,13 +563,14 @@ export default function CoursePage() {
   );
   const course = allCourses.find((item) => (item.slug || toCourseSlug(item.title)) === slug);
   const [showEnroll, setShowEnroll] = useState(searchParams.get("enroll") === "1");
+  const courseSeo = getCourseSeo(course);
 
   usePageMeta({
-    title: course ? `${course.title} | Trivoxa Technologies` : d.seo?.title,
-    description: course ? course.longDesc || course.desc : d.seo?.description,
-    keywords: d.seo?.keywords || "",
-    ogTitle: course ? course.title : d.seo?.ogTitle,
-    ogDescription: course ? course.longDesc || course.desc : d.seo?.ogDescription,
+    title: courseSeo?.title || d.seo?.title,
+    description: courseSeo?.description || d.seo?.description,
+    keywords: courseSeo?.keywords || d.seo?.keywords || "",
+    ogTitle: courseSeo?.title || d.seo?.ogTitle,
+    ogDescription: courseSeo?.description || d.seo?.ogDescription,
     ogImage: course?.img || d.seo?.ogImage || "",
     canonical: course ? `https://trivoxatechnologies.in/courses/${course.slug}` : d.seo?.canonical,
   });
@@ -563,14 +583,14 @@ export default function CoursePage() {
       description: course.longDesc || course.desc,
       url: `https://trivoxatechnologies.in/courses/${course.slug}`,
       image: course.img,
-      provider: { "@type": "Organization", name: "Trivoxa Technologies", url: "https://trivoxatech.com" },
+      provider: { "@type": "Organization", name: "Trivoxa Technologies", url: "https://trivoxatechnologies.in" },
     },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://trivoxatech.com" },
-        { "@type": "ListItem", position: 2, name: "Courses", item: "https://trivoxatech.com/courses" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://trivoxatechnologies.in" },
+        { "@type": "ListItem", position: 2, name: "Courses", item: "https://trivoxatechnologies.in/courses" },
         { "@type": "ListItem", position: 3, name: course.title, item: `https://trivoxatechnologies.in/courses/${course.slug}` },
       ],
     },

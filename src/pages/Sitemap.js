@@ -1,6 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
+import staticRouteSeo from "../data/staticRouteSeo.json";
+import usePageMeta from "../hooks/usePageMeta";
 
 const sections = [
   {
@@ -43,6 +45,8 @@ const sections = [
 ];
 
 export default function Sitemap() {
+  usePageMeta(staticRouteSeo["/sitemap"]);
+
   return (
     <div>
       <section className="bg-indigo-50 py-10 px-4 text-center">

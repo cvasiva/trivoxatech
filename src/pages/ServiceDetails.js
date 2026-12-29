@@ -2,6 +2,7 @@ import React from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { FaCheckCircle, FaWhatsapp } from "react-icons/fa";
 import Footer from "../components/Footer";
+import staticRouteSeo from "../data/staticRouteSeo.json";
 import usePageMeta from "../hooks/usePageMeta";
 
 const workSupport = {
@@ -25,7 +26,8 @@ export function WorkSupportPage() {
   const { type } = useParams();
   const navigate = useNavigate();
   const service = workSupport[type];
-  usePageMeta({
+  const route = `/work-support/${type}`;
+  usePageMeta(staticRouteSeo[route] || {
     title: service ? `${service.title} | Trivoxa Technologies` : "Work Support | Trivoxa Technologies",
     description: service ? `Technical mentoring and guidance for ${service.title}.` : "Technical work support services.",
   });
@@ -66,7 +68,8 @@ export function CareerServicePage() {
   const { type } = useParams();
   const navigate = useNavigate();
   const service = careerSupport[type];
-  usePageMeta({
+  const route = `/career-assistance/${type}`;
+  usePageMeta(staticRouteSeo[route] || {
     title: service ? `${service.title} | Trivoxa Technologies` : "Career Assistance | Trivoxa Technologies",
   });
   if (!service) return <NotFound />;
