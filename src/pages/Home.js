@@ -50,14 +50,6 @@ const learningSteps = [
   ["Career Assistance", "Improve your resume, professional profiles, and interview readiness."],
 ];
 
-const workSupportCourses = [
-  "java-full-stack-developer-course-training",
-  "python-full-stack-developer-course-training",
-  "mern-full-stack-course-training",
-  "mean-full-stack-course-training",
-  "playwright-automation-testing-course-training",
-];
-
 const faqs = [
   ["Which course is suitable for beginners?", "Beginners can start with MERN or Java/Python Full Stack, React, UI/UX, or other fundamentals-based courses. A counsellor can recommend a track after discussing your goals."],
   ["Do you provide online and offline training?", "Online and classroom options are listed in the course catalog. Availability is confirmed for each batch."],
@@ -375,7 +367,14 @@ function ProjectsSection() {
 
 function WorkSupportSection() {
   const navigate = useNavigate();
-  const courses = workSupportCourses
+  const supportCourseSlugs = [
+    "java-full-stack-developer-course-training",
+    "python-full-stack-developer-course-training",
+    "mern-full-stack-course-training",
+    "mean-full-stack-course-training",
+    "playwright-automation-testing-course-training",
+  ];
+  const courses = supportCourseSlugs
     .map((slug) => courseHubData.courses.find((course) => course.slug === slug))
     .filter(Boolean);
   const offers = [
